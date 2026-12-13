@@ -30,3 +30,4 @@
   .counter{gap:14px}
   .topbar{font-size:10px;gap:12px}
 }
+.bosque-homes a.house-photo{display:block;width:100%;padding:0;margin:0;overflow:hidden}.house-photo img{transition:transform .4s ease}.house-photo:hover img{transform:scale(1.025)}

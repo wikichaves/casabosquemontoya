@@ -109,7 +109,7 @@ if (typeof document !== 'undefined') {
       const data = await response.json();
       if (pending!==controller || controller.signal.aborted) return;
       const houses = cards.flatMap(card => {
-        const listing = new URL(card.querySelector('a').href).pathname.split('/').pop();
+        const listing = card.dataset.listing;
         const found = data.available.find(h=>h.listing===listing);
         return found ? [{...found,card}] : [];
       });
@@ -140,7 +140,7 @@ if (typeof document !== 'undefined') {
           url.searchParams.set('check_in',start.value);
           url.searchParams.set('check_out',end.value);
           for (const key of Object.keys(party)) url.searchParams.set(key,booking[key]);
-          link.href=url.href;
+          card.querySelectorAll('a').forEach(anchor => { anchor.href=url.href; });
           row.append(card);
         }
       });

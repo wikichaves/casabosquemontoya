@@ -29,8 +29,3 @@ test('six gallery rows alternate landscape and portrait',async()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.equal([...html.matchAll(/<figure class="tile t(\d)"/g)].map(m=>m[1]).join(''),'122112211221');
 });
-test('six gallery rows alternate landscape and portrait',async()=>{
-  const {readFileSync}=await import('node:fs');
-  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  assert.equal([...html.matchAll(/<figure class="tile t(\d)"/g)].map(m=>m[1]).join(''),'122112211221');
-});
