@@ -1,0 +1,158 @@
+// Choose the smallest possible sets, with one adult per reservation.
+function packagesFor(houses, party) {
+  const {adults, children, infants, pets} = party;
+  const results = [];
+  for (let size = 1; size <= Math.min(adults, houses.length); size++) {
+    for (let mask = 1; mask < 2 ** houses.length; mask++) {
+      const group = houses.filter((_, i) => mask & (1 << i));
+      if (group.length !== size || group.filter(h => h.pets).length < pets ||
+          group.reduce((sum,h) => sum + h.capacity,0) < adults + children) continue;
+      const bookings = group.map(h => ({...h, adults:1, children:0, infants:0, pets:0}));
+      let remaining = pets;
+      group.forEach((h,i) => {
+        if (remaining && h.pets) { bookings[i].pets = 1; remaining--; }
+      });
+      for (const [key,count] of [['adults',adults-size],['children',children],['infants',infants]]) {
+        let left = count;
+        while (left) {
+          for (const b of bookings) {
+            if (left && (key === 'infants' || b.adults + b.children < b.capacity)) {
+              b[key]++;
+              left--;
+            }
+          }
+        }
+      }
+      results.push(bookings);
+    }
+    if (results.length) break;
+  }
+  return results;
+}
+
+if (typeof module !== 'undefined') module.exports = { packagesFor };
+if (typeof document !== 'undefined') {
+  const form = document.querySelector('#disponibilidad');
+  const grid = document.querySelector('.bosque-homes');
+  const cards = [...grid.querySelectorAll('article')];
+  const results = document.querySelector('#matches');
+  const message = document.querySelector('#search-message');
+  const start = form.elements.checkIn, end = form.elements.checkOut;
+  const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Montevideo'}).format(new Date());
+  const plus = (date,n) => new Date(Date.parse(date)+86400000*n).toISOString().slice(0,10);
+  start.min = today > '2026-12-26' ? today : '2026-12-26';
+  end.max = plus(today,366);
+  start.max = plus(end.max,-3);
+  const t = (es,en) => document.documentElement.lang === 'en' ? en : es;
+  const party = {adults:1,children:0,infants:0,pets:0};
+  let pending;
+  function resetResults() {
+    pending?.abort(); pending = null;
+    form.querySelector('[type=submit]').disabled = false;
+    grid.style.display = '';
+    results.replaceChildren();
+    message.textContent = '';
+    form.querySelector('[type=reset]').hidden = true;
+    end.min = plus(start.value || start.min,3);
+  }
+  function labels() {
+    const copy = [
+      [t('Adultos','Adults'),t('13 años o más','Ages 13+')],
+      [t('Niños','Children'),t('De 2 a 12 años','Ages 2–12')],
+      [t('Bebés','Infants'),t('Menores de 2 años','Under 2')],
+      [t('Mascotas','Pets'),t('Una por casa','One per house')]
+    ];
+    form.querySelectorAll('.counter').forEach((row,i) => {
+      const key = Object.keys(party)[i];
+      const [name,hint] = copy[i];
+      row.querySelector('strong').textContent = name;
+      row.querySelector('small').textContent = hint;
+      row.querySelector('output').textContent = party[key];
+      row.querySelectorAll('button').forEach((button,j) => {
+        const max = [16-party.children,16-party.adults,16,4][i];
+        button.disabled = j ? party[key]>=max : party[key]<=Number(i===0);
+        button.setAttribute('aria-label',(j?t('Sumar','Add'):t('Restar','Remove'))+' '+name);
+        button.onclick = () => {party[key]+=j?1:-1; resetResults(); labels();};
+      });
+    });
+    form.querySelector('[type=submit]').textContent=t('Buscar','Search');
+    form.querySelector('[type=reset]').textContent=t('Ver todas','Show all');
+    form.querySelector('h3').textContent=t('Buscar disponibilidad','Check availability');
+    form.querySelector('p').textContent=t('Mínimo 3 noches · Hasta 4 huéspedes por casa, sin contar bebés.','Minimum 3 nights · Up to 4 guests per house, excluding infants.');
+  }
+  labels();
+  form.hidden=false;
+  resetResults();
+  new MutationObserver(()=>{resetResults(); labels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  form.oninput = () => {
+    resetResults();
+    if (end.value && end.value < end.min) end.value = '';
+  };
+  form.onreset = e => {
+    e.preventDefault();
+    start.value=end.value='';
+    Object.assign(party,{adults:1,children:0,infants:0,pets:0});
+    labels(); resetResults();
+  };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    resetResults();
+    const controller = pending = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),20000);
+    const dates = new URLSearchParams({checkIn:start.value,checkOut:end.value});
+    message.textContent=t('Consultando calendarios…','Checking calendars…');
+    form.querySelector('[type=submit]').disabled=true;
+    grid.style.display='none';
+    try {
+      const response = await fetch('/api/disponibilidad?'+dates,{signal:controller.signal});
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (pending!==controller || controller.signal.aborted) return;
+      const houses = cards.flatMap(card => {
+        const listing = new URL(card.querySelector('a').href).pathname.split('/').pop();
+        const found = data.available.find(h=>h.listing===listing);
+        return found ? [{...found,card}] : [];
+      });
+      const options = packagesFor(houses,party);
+      const multi = options[0]?.length > 1;
+      message.textContent = options.length ? (multi ?
+        t('Paquetes disponibles · Reservá cada casa por separado en Airbnb.','Available packages · Book each house separately on Airbnb.') :
+        t('Casas disponibles · Confirmá la reserva en Airbnb.','Available houses · Confirm your booking on Airbnb.')) :
+        data.partial ? '' : t('No hay opciones para esta búsqueda. Probá otras fechas o ajustá el grupo.','No matches. Try other dates or adjust your group.');
+      if (data.partial) message.textContent += t(' No pudimos verificar todos los calendarios.',' Some calendars could not be verified.');
+      if (party.adults < Math.max(party.pets,Math.ceil((party.adults+party.children)/4)))
+        message.textContent=t('Se necesita al menos un adulto por casa.','At least one adult is needed per house.');
+      const singles = document.createElement('div');
+      singles.className='bosque-homes';
+      options.forEach((option,i)=>{
+        const row = multi ? document.createElement('div') : singles;
+        if (multi) {
+          const title=document.createElement('h4');
+          title.textContent=t('Paquete ','Package ')+(i+1)+' · '+option.map(h=>h.card.querySelector('h3').textContent).join(' + ');
+          row.className='bosque-homes package';
+          row.style.setProperty('--count',option.length);
+          results.append(title,row);
+        }
+        for (const booking of option) {
+          const card=booking.card.cloneNode(true);
+          const link=card.querySelector('a');
+          const url=new URL(link.href);
+          url.searchParams.set('check_in',start.value);
+          url.searchParams.set('check_out',end.value);
+          for (const key of Object.keys(party)) url.searchParams.set(key,booking[key]);
+          link.href=url.href;
+          row.append(card);
+        }
+      });
+      if (!multi && options.length) results.append(singles);
+    } catch {
+      if (pending===controller) message.textContent=t('No pudimos verificar la disponibilidad. Volvé a intentar o consultá Airbnb.','Unable to check availability. Try again or check Airbnb.');
+    } finally {
+      clearTimeout(timeout);
+      if (pending===controller) {
+        form.querySelector('[type=submit]').disabled=false;
+        form.querySelector('[type=reset]').hidden=false;
+      }
+    }
+  };
+}
