@@ -339,6 +339,19 @@
   .specs .spec-detail{display:block; margin-top:10px; font-family:var(--sans);font-size:14px;line-height:1.4;letter-spacing:0;color:var(--ink-soft)}
 
   /* ——— houses ——— */
+  .bosque-views,.bosque-homes{display:grid;gap:clamp(16px,2vw,32px)}
+  .bosque-views{grid-template-columns:1.6fr 1fr;margin:0 0 40px}
+  .bosque-views img,.bosque-homes img{display:block;width:100%;object-fit:cover}
+  .bosque-views img{height:clamp(170px,29vw,450px)}
+  .bosque-homes{grid-template-columns:repeat(4,1fr);margin:0 0 64px}
+  .bosque-homes article{display:flex;flex-direction:column}
+  .bosque-homes img{aspect-ratio:4/3}
+  .bosque-homes h3{font:400 32px/1.15 var(--serif);margin:20px 0 10px}
+  .bosque-homes p{color:var(--ink-soft);font-size:16px;line-height:1.55;margin:0 0 16px}
+  .bosque-homes a{margin-top:auto;align-self:flex-start;padding:12px 0;color:var(--ink);font:500 14px var(--mono);text-decoration:underline;text-underline-offset:5px}
+  .bosque-homes a:hover{color:var(--terra)}
+  @media(max-width:1000px){.bosque-homes{grid-template-columns:repeat(2,1fr);row-gap:36px}}
+  @media(max-width:560px){.bosque-homes{grid-template-columns:1fr}.bosque-views{gap:8px}}
   .houses{background:var(--paper)}
   .houses-heading{display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:48px}
   .houses h2{font-family:var(--serif); font-weight:400; font-size:clamp(36px,4vw,56px); line-height:1.1; letter-spacing:-.01em; margin:0}
@@ -1203,7 +1216,37 @@
     <div class="section-label" data-i18n="houses.sectionLabel">Las casas — 03</div>
     <div class="houses-heading">
       <h2 id="houses-title" data-i18n-html="houses.title">Cuatro casas.<br>Un mismo <em>bosque.</em></h2>
-      <p data-i18n="houses.intro">Dos casas de una planta y dos de dos plantas.</p>
+      <p data-i18n="houses.intro">Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.</p>
+    </div>
+    <div class="bosque-views">
+      <img loading="lazy" src="/assets/finished-garden-path-t1.webp" alt="">
+      <img loading="lazy" src="/assets/finished-play-swing-t1.webp" alt="">
+    </div>
+    <div class="bosque-homes">
+      <article>
+        <img loading="lazy" src="/assets/bosque-1.webp" alt="Casa Bosque 1">
+        <h3 data-i18n="houses.house1">Casa 1</h3>
+        <p data-i18n="houses.note1">Dos dormitorios en suite en planta baja. Arriba, el living y la cocina se abren a una terraza entre pinos.</p>
+        <a href="https://www.airbnb.com/rooms/1824217507955797836" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src="/assets/bosque-2.webp" alt="Casa Bosque 2">
+        <h3 data-i18n="houses.house2">Casa 2</h3>
+        <p data-i18n="houses.note2">En una sola planta, con el living y la cocina abiertos al deck. Un dormitorio en suite a cada extremo y un toilette.</p>
+        <a href="https://www.airbnb.com/rooms/1824222408068926525" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src="/assets/bosque-3.webp" alt="Casa Bosque 3">
+        <h3 data-i18n="houses.house3">Casa 3</h3>
+        <p data-i18n="houses.note3">Un deck entre árboles conecta el jardín con el living. Todo en una planta, con dos dormitorios en suite y un toilette.</p>
+        <a href="https://www.airbnb.com/rooms/1824222877567065968" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
+      </article>
+      <article>
+        <img loading="lazy" src="/assets/bosque-4.webp" alt="Casa Bosque 4">
+        <h3 data-i18n="houses.house4">Casa 4</h3>
+        <p data-i18n="houses.note4">Dos dormitorios en suite en planta baja. Desde la terraza del living, arriba, se alcanza a ver el mar entre los árboles.</p>
+        <a href="https://www.airbnb.com/rooms/1824223360511209608" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
+      </article>
     </div>
     <div class="houses-layout">
       <figure class="site-plan">
@@ -1330,13 +1373,13 @@
 <text x="38" y="81" data-i18n="layouts.bath">Baño</text><text x="222" y="81" data-i18n="layouts.bath">Baño</text>
 <text x="65" y="155" data-i18n="layouts.bedroom">Dormitorio</text><text x="195" y="155" data-i18n="layouts.bedroom">Dormitorio</text>
 <rect class="layout-shell" width="260" height="200"/></svg></div>
-          <div class="layout-floor"><p data-i18n="layouts.upperLabel">Planta alta</p><svg viewBox="0 0 260 200" role="img" aria-labelledby="upper-title upper-desc"><title id="upper-title" data-i18n="layouts.upper">Planta alta: living, cocina y balcón dentro del perímetro.</title><desc id="upper-desc" data-i18n="layouts.upperDesc">La cocina y su barra están a la izquierda, y el living a la derecha. El balcón ocupa la franja inferior dentro del perímetro de la casa.</desc><rect class="layout-social" width="260" height="154"/><rect class="layout-balcony" y="154" width="260" height="46"/><path class="layout-stair" d="M20 8H240V30H20Z M40 8V30 M60 8V30 M80 8V30 M100 8V30 M120 8V30 M140 8V30 M160 8V30 M180 8V30 M200 8V30 M220 8V30"/><rect class="layout-wall" x="62" y="70" width="26" height="62"/><text x="178" y="105" data-i18n="layouts.living">Living</text><text x="44" y="101" transform="rotate(-90 44 101)" dominant-baseline="central" data-i18n="layouts.kitchen">Cocina</text><path class="layout-wall" d="M0 154H100 M160 154H260"/><text x="130" y="182" data-i18n="layouts.balcony">Balcón</text><rect class="layout-shell" width="260" height="200"/></svg></div>
+          <div class="layout-floor"><p data-i18n="layouts.upperLabel">Planta alta</p><svg viewBox="0 0 260 200" role="img" aria-labelledby="upper-title upper-desc"><title id="upper-title" data-i18n="layouts.upper">Planta alta: living, cocina y terraza dentro del perímetro.</title><desc id="upper-desc" data-i18n="layouts.upperDesc">La cocina y su barra están a la izquierda, y el living a la derecha. La terraza ocupa la franja inferior dentro del perímetro de la casa.</desc><rect class="layout-social" width="260" height="154"/><rect class="layout-balcony" y="154" width="260" height="46"/><path class="layout-stair" d="M20 8H240V30H20Z M40 8V30 M60 8V30 M80 8V30 M100 8V30 M120 8V30 M140 8V30 M160 8V30 M180 8V30 M200 8V30 M220 8V30"/><rect class="layout-wall" x="62" y="70" width="26" height="62"/><text x="178" y="105" data-i18n="layouts.living">Living</text><text x="44" y="101" transform="rotate(-90 44 101)" dominant-baseline="central" data-i18n="layouts.kitchen">Cocina</text><path class="layout-wall" d="M0 154H100 M160 154H260"/><text x="130" y="182" data-i18n="layouts.balcony">Terraza</text><rect class="layout-shell" width="260" height="200"/></svg></div>
         </div>
       </article>
       <article class="home-layout">
         <p class="layout-homes" data-i18n="layouts.oneHomes">Casas 2 y 3</p>
         <h3 data-i18n="layouts.oneTitle">Todo en una planta.</h3>
-        <p class="layout-copy" data-i18n="layouts.oneCopy">Un dormitorio en cada extremo, cada uno con baño en suite. En el centro, cocina con barra y living integrados.</p>
+        <p class="layout-copy" data-i18n="layouts.oneCopy">Un dormitorio en cada extremo, cada uno con baño en suite. En el centro hay un toilette y una cocina con barra integrada al living.</p>
         <div class="layout-drawings">
           <div class="layout-floor"><p data-i18n="layouts.singleLabel">Planta única</p><svg viewBox="0 0 260 452" role="img" aria-labelledby="single-title single-desc"><title id="single-title" data-i18n="layouts.single">Una planta: dormitorios en los extremos con baños en suite y entrada por la derecha; cocina y living en el centro.</title><desc id="single-desc" data-i18n="layouts.singleDesc">Dos dormitorios en extremos opuestos, con entradas desde el área social por la derecha. Cada baño en suite está a la izquierda y solo se accede desde su dormitorio; arriba, la puerta del baño queda junto al muro superior. Debajo de ese baño hay un toilette con acceso desde la cocina. Cocina con isla en la parte superior del espacio común; living más abajo.</desc><rect class="layout-bedroom" width="260" height="108"/><rect class="layout-social" y="108" width="260" height="236"/><rect class="layout-bedroom" y="344" width="260" height="108"/><rect class="layout-bath" x="0" width="90" height="72"/><rect class="layout-toilet" x="0" y="72" width="90" height="36"/><rect class="layout-bath" x="0" y="344" width="90" height="108"/><path class="layout-wall" d="M90 0V4 M90 28V108 M0 72H90 M0 108H30 M60 108H210 M240 108H260 M90 344V384 M90 412V452 M0 344H210 M240 344H260"/><rect class="layout-wall" x="90" y="185" width="80" height="22"/><text x="175" y="58" data-i18n="layouts.bedroom">Dormitorio</text><text x="45" y="40" dominant-baseline="central" data-i18n="layouts.bath">Baño</text><text x="45" y="90" dominant-baseline="central" class="layout-small" data-i18n="layouts.toilet">Toilette</text><text x="130" y="280" data-i18n="layouts.living">Living</text><text x="130" y="163" data-i18n="layouts.kitchen">Cocina</text><text x="175" y="403" data-i18n="layouts.bedroom">Dormitorio</text><text x="45" y="398" data-i18n="layouts.bath">Baño</text><rect class="layout-shell" width="260" height="452"/></svg></div>
         </div>
@@ -1355,7 +1398,7 @@
       <div class="value">
         <span class="num">I</span>
         <h3 data-i18n-html="values.v1Title">A escala <em>humana</em>.</h3>
-        <p data-i18n="values.v1Body">Solo cuatro casas en un entorno compartido. Cada una tiene su deck y una zona de jardín aledaña; el bosque y los demás espacios exteriores se comparten.</p>
+        <p data-i18n="values.v1Body">Cada casa tiene su propio espacio al aire libre. Las casas 1 y 4 tienen terraza en planta alta y las casas 2 y 3, deck a nivel del jardín.</p>
       </div>
       <div class="value">
         <span class="num">II</span>
@@ -1810,15 +1853,15 @@
         "layouts.twoCopy": "Dos dormitorios con baño en suite en planta baja. Arriba, el living y la cocina comparten un espacio integrado.",
         "layouts.oneHomes": "Casas 2 y 3",
         "layouts.oneTitle": "Todo en una planta.",
-        "layouts.oneCopy": "Un dormitorio en cada extremo, cada uno con baño en suite. En el centro, cocina con barra y living integrados.",
+        "layouts.oneCopy": "Un dormitorio en cada extremo, cada uno con baño en suite. En el centro hay un toilette y una cocina con barra integrada al living.",
         "layouts.groundLabel": "Planta baja",
         "layouts.upperLabel": "Planta alta",
-        "layouts.balcony": "Balcón",
+        "layouts.balcony": "Terraza",
         "layouts.singleLabel": "Planta única",
         "layouts.ground": "Planta baja: dos dormitorios con baño en suite y escalera.",
         "layouts.groundDesc": "Cada dormitorio contiene un recinto de baño dentro de sus límites. El baño izquierdo se abre por su lado derecho y el baño derecho por su lado izquierdo, siempre hacia su propio dormitorio.",
-        "layouts.upper": "Planta alta: living, cocina y balcón dentro del perímetro.",
-        "layouts.upperDesc": "La cocina y su barra están a la izquierda, y el living a la derecha. El balcón ocupa la franja inferior dentro del perímetro de la casa.",
+        "layouts.upper": "Planta alta: living, cocina y terraza dentro del perímetro.",
+        "layouts.upperDesc": "La cocina y su barra están a la izquierda, y el living a la derecha. La terraza ocupa la franja inferior dentro del perímetro de la casa.",
         "layouts.single": "Una planta: dormitorios en los extremos con baños en suite y entrada por la derecha; cocina y living en el centro.",
         "layouts.singleDesc": "Dos dormitorios en extremos opuestos, con entradas desde el área social por la derecha. Cada baño en suite está a la izquierda y solo se accede desde su dormitorio; arriba, la puerta del baño queda junto al muro superior. Debajo de ese baño hay un toilette con acceso desde la cocina. Cocina con isla en la parte superior del espacio común; living más abajo.",
         "layouts.bath": "Baño",
@@ -1839,16 +1882,21 @@
         'houses.planNote': 'Distribución orientativa · Sin escala. Frente a Reserva Montoya.',
 
         'houses.title': 'Cuatro casas.<br>Un mismo <em>bosque.</em>',
-        'houses.intro': 'Dos casas de una planta y dos de dos plantas.',
+        'houses.intro': 'Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.',
         'houses.planFloors1': '1 planta',
         'houses.planFloors2': '2 plantas',
         'houses.house1': 'Casa 1',
+        'houses.airbnb': 'Ver en Airbnb',
+        'houses.note1': 'Dos dormitorios en suite en planta baja. Arriba, el living y la cocina se abren a una terraza entre pinos.',
+        'houses.note2': 'En una sola planta, con el living y la cocina abiertos al deck. Un dormitorio en suite a cada extremo y un toilette.',
+        'houses.note3': 'Un deck entre árboles conecta el jardín con el living. Todo en una planta, con dos dormitorios en suite y un toilette.',
+        'houses.note4': 'Dos dormitorios en suite en planta baja. Desde la terraza del living, arriba, se alcanza a ver el mar entre los árboles.',
         'houses.house2': 'Casa 2',
         'houses.house3': 'Casa 3',
         'houses.house4': 'Casa 4',
         'values.sectionLabel': 'Principios — 04',
         'values.v1Title': 'A escala <em>humana</em>.',
-        'values.v1Body': 'Solo cuatro casas en un entorno compartido. Cada una tiene su deck y una zona de jardín aledaña; el bosque y los demás espacios exteriores se comparten.',
+        'values.v1Body': 'Cada casa tiene su propio espacio al aire libre. Las casas 1 y 4 tienen terraza en planta alta y las casas 2 y 3, deck a nivel del jardín.',
         'values.v2Title': 'Bosque <em>nativo</em>.',
         'values.v2Body': 'El proyecto se adapta al terreno, no al revés. Los pinos se quedan donde están; la arquitectura los rodea.',
         'values.v3Title': 'Cerca <em>del mar</em>.',
@@ -1970,15 +2018,15 @@
         "layouts.twoCopy": "Two bedrooms, each with an en suite bathroom, on the ground floor. Upstairs, the living room and kitchen share an open space.",
         "layouts.oneHomes": "Houses 2 & 3",
         "layouts.oneTitle": "All on one floor.",
-        "layouts.oneCopy": "A bedroom at each end, each with an en suite bathroom. An open kitchen with breakfast bar and living room sit in the center.",
+        "layouts.oneCopy": "A bedroom at each end, each with an en suite bathroom. The center includes a guest toilet and an open kitchen with a breakfast bar facing the living room.",
         "layouts.groundLabel": "Ground floor",
         "layouts.upperLabel": "Upper floor",
-        "layouts.balcony": "Balcony",
+        "layouts.balcony": "Terrace",
         "layouts.singleLabel": "Single floor",
         "layouts.ground": "Ground floor: two bedrooms with en suite bathrooms and stairs.",
         "layouts.groundDesc": "Each bedroom contains an enclosed bathroom within its boundaries. The left bathroom opens on its right side and the right bathroom on its left side, each into its own bedroom.",
-        "layouts.upper": "Upper floor: living room, kitchen and recessed balcony.",
-        "layouts.upperDesc": "The kitchen and breakfast bar are on the left, with the living room on the right. A recessed balcony occupies the lower strip within the house perimeter.",
+        "layouts.upper": "Upper floor: living room, kitchen and recessed terrace.",
+        "layouts.upperDesc": "The kitchen and breakfast bar are on the left, with the living room on the right. A recessed terrace occupies the lower strip within the house perimeter.",
         "layouts.single": "Single floor: bedrooms at opposite ends with en suite bathrooms and entrances on the right; kitchen and living room in the center.",
         "layouts.singleDesc": "Two bedrooms at opposite ends, with entrances from the central living space on the right. Each en suite bathroom is on the left and accessible only from its bedroom; in the upper one, the door sits next to the top wall. Below that bathroom, a separate toilet opens onto the kitchen. Kitchen with island above, living room below.",
         "layouts.bath": "Bath",
@@ -1999,16 +2047,21 @@
         'houses.planNote': 'Indicative layout · Not to scale. Facing Reserva Montoya.',
 
         'houses.title': 'Four houses.<br>One shared <em>forest.</em>',
-        'houses.intro': 'Two single-story homes and two two-story homes.',
+        'houses.intro': 'Each house sleeps up to four. The four houses share a garden with winding paths and a wooden playground under the trees.',
         'houses.planFloors1': '1 story',
         'houses.planFloors2': '2 stories',
         'houses.house1': 'House 1',
+        'houses.airbnb': 'View on Airbnb',
+        'houses.note1': 'Two en-suite bedrooms downstairs. Upstairs, the living room and kitchen open onto a terrace among the pines.',
+        'houses.note2': 'A single level with an open kitchen and living room leading to the deck. An en-suite bedroom at each end and a guest toilet.',
+        'houses.note3': 'A deck among the trees connects the garden to the living room. Two en-suite bedrooms and a guest toilet, all on one level.',
+        'houses.note4': 'Two en-suite bedrooms downstairs. Upstairs, the living room opens onto a terrace with a glimpse of the sea through the trees.',
         'houses.house2': 'House 2',
         'houses.house3': 'House 3',
         'houses.house4': 'House 4',
         'values.sectionLabel': 'Principles — 04',
         'values.v1Title': 'A human <em>scale</em>.',
-        'values.v1Body': 'Just four homes in a shared setting. Each has a deck and an adjoining garden area; the woodland and other outdoor spaces are shared.',
+        'values.v1Body': 'Each house has its own outdoor space. Houses 1 and 4 have upstairs terraces, while houses 2 and 3 have garden-level decks.',
         'values.v2Title': 'Native <em>forest</em>.',
         'values.v2Body': 'The project adapts to the land, not the other way around. The pines stay where they are; the architecture wraps around them.',
         'values.v3Title': 'Close <em>to the sea</em>.',
