@@ -31,3 +31,10 @@
   .topbar{font-size:10px;gap:12px}
 }
 .bosque-homes a.house-photo{display:block;width:100%;padding:0;margin:0;overflow:hidden}.house-photo img{transition:transform .4s ease}.house-photo:hover img{transform:scale(1.025)}
+.house-photo{position:relative;touch-action:pan-y pinch-zoom}
+.house-photo .slide{position:absolute;inset:0;opacity:0;transition:opacity .35s ease}
+.house-photo .slide.active{opacity:1}
+.house-photo .progress{position:absolute;inset:auto 12px 12px;display:flex;gap:4px;pointer-events:none}
+.progress i{height:3px;flex:1;background:#ffffff75;box-shadow:0 0 3px #0003}
+.progress i.active{background:white}
+@media(prefers-reduced-motion:reduce){.house-photo img,.house-photo .slide{transition:none;transform:none!important}}

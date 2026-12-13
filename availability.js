@@ -135,6 +135,7 @@ if (typeof document !== 'undefined') {
         }
         for (const booking of option) {
           const card=booking.card.cloneNode(true);
+          card.querySelectorAll(".slide, .progress").forEach(el=>el.remove());
           const link=card.querySelector('a');
           const url=new URL(link.href);
           url.searchParams.set('check_in',start.value);
@@ -155,4 +156,63 @@ if (typeof document !== 'undefined') {
       }
     }
   };
+}
+
+// Bind on first interaction so cloned package cards work without preloading interiors.
+if (typeof document !== 'undefined') {
+  const initialized = new WeakSet();
+  document.addEventListener('pointerover', event => {
+    const link = event.target.closest('.house-photo');
+    if (!link || initialized.has(link)) return;
+    initialized.add(link);
+    const house = new URL(link.href).pathname.slice(-1);
+    const progress = document.createElement('span');
+    progress.className='progress';
+    progress.setAttribute('aria-hidden','true');
+    const dots = Array.from({length:7},()=>progress.appendChild(document.createElement('i')));
+    const slides = [];
+    let current=0, timer, touch, dragged=false;
+    function show(index) {
+      current=(index+7)%7;
+      if (current && !slides[current]) {
+        const image=new Image();
+        image.className='slide';
+        image.alt='';
+        image.src='/assets/interiors/'+house+'-'+current+'.webp';
+        slides[current]=image;
+        link.append(image);
+      }
+      link.append(progress);
+      dots.forEach((dot,i)=>dot.classList.toggle('active',i===current));
+      slides.forEach((image,i)=>image.classList.toggle('active',i===current));
+    }
+    function stop() {
+      clearInterval(timer);
+      current=0;
+      slides.forEach(image=>image.classList.remove('active'));
+      progress.remove();
+    }
+    link.addEventListener('pointerenter', e=>{
+      if (e.pointerType!=='mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      stop();
+      show(1);
+      timer=setInterval(()=> {
+        if (!link.isConnected || !link.getClientRects().length) stop();
+        else show(current+1);
+      },2200);
+    });
+    link.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse') stop();});
+    link.addEventListener('pointerdown',e=>{
+      dragged=false;
+      touch=e.pointerType==='touch'?e.clientX:null;
+    });
+    link.addEventListener('pointerup',e=>{
+      if(touch!==null && Math.abs(e.clientX-touch)>35) {
+        dragged=true;
+        show(current+(e.clientX<touch?1:-1));
+      }
+      touch=null;
+    });
+    link.addEventListener('click',e=>{if(dragged && e.detail) e.preventDefault();});
+  });
 }
