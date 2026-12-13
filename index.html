@@ -10,8 +10,8 @@
 <!-- hero is a CSS background, so the browser can't discover it early — preload it for LCP.
      type= lets browsers without WebP skip these and take the jpeg from the CSS fallback.
      media= must mirror the .hero .bg breakpoint, or a phone preloads the wide file too. -->
-<link rel="preload" as="image" href="/assets/hero-site-v6-trunk.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/hero-site-v6-trunk-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-11.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-11-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Casa Bosque Montoya">
@@ -19,7 +19,7 @@
 <meta property="og:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
 <meta property="og:url" content="https://casabosquemontoya.com/">
 <meta property="og:locale" content="es_UY">
-<meta property="og:image" content="https://casabosquemontoya.com/assets/casa-bosque-montoya-social-2026-11.jpeg">
+<meta property="og:image" content="https://casabosquemontoya.com/assets/montoya-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Casa Bosque Montoya: cuatro casas entre pinos y senderos, en La Barra, Uruguay.">
 <meta name="twitter:title" content="Casa Bosque Montoya | Alquiler de casas en La Barra">
 <meta name="twitter:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
-<meta name="twitter:image" content="https://casabosquemontoya.com/assets/casa-bosque-montoya-social-2026-11.jpeg">
+<meta name="twitter:image" content="https://casabosquemontoya.com/assets/montoya-social.jpg">
 
 <!-- Fonts are self-hosted (see assets/fonts/OFL.txt). Google's stylesheet was
      render-blocking and on a third origin, so the face definitions couldn't be
@@ -193,10 +193,10 @@
   }
   .hero .bg{
     position:absolute; inset:0;
-    background-image:url('assets/hero-site-v6-trunk.jpeg');
+    background-image:url('assets/montoya-1-11.jpeg');
     /* second declaration wins where image-set() is supported; older engines keep the jpeg above */
-    background-image:image-set(url('assets/hero-site-v6-trunk.webp') type('image/webp'),
-                               url('assets/hero-site-v6-trunk.jpeg') type('image/jpeg'));
+    background-image:image-set(url('assets/montoya-1-11.webp') type('image/webp'),
+                               url('assets/montoya-1-11.jpeg') type('image/jpeg'));
     background-size:cover;
     background-position:center 45%;
     filter:saturate(1.05) brightness(.88);
@@ -777,6 +777,7 @@
   }
   .foot-col a:hover{border-bottom-color:#e9c9a6}
   .foot-people{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 8px}
+  .foot-people + .label{margin-top:28px}
   .foot-people a{white-space:nowrap}
   .foot-conjunction{font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6}
   .foot-col p{
@@ -801,9 +802,9 @@
     .hero-inner{padding: 0 24px 48px}
     .hero{height:auto; min-height:100vh; min-height:100svh}
     .hero .bg{
-      background-image:url('assets/hero-site-v6-trunk.jpeg');
-      background-image:image-set(url('assets/hero-site-v6-trunk-800.webp') type('image/webp'),
-                                 url('assets/hero-site-v6-trunk.jpeg') type('image/jpeg'));
+      background-image:url('assets/montoya-1-11.jpeg');
+      background-image:image-set(url('assets/montoya-1-11-800.webp') type('image/webp'),
+                                 url('assets/montoya-1-11.jpeg') type('image/jpeg'));
       background-position:52% center;
     }
     .hero-meta{margin-top:32px; gap:20px}
@@ -1007,7 +1008,7 @@
   "name": "Casa Bosque Montoya",
   "url": "https://casabosquemontoya.com/",
   "description": "Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.",
-  "image": "https://casabosquemontoya.com/assets/casa-bosque-montoya-social-2026-11.jpeg",
+  "image": "https://casabosquemontoya.com/assets/montoya-social.jpg",
   "email": "hola@casabosquemontoya.com",
   "telephone": "+59898246585",
   "address": {
@@ -1095,7 +1096,7 @@
 
 <!-- ——— HERO ——— -->
 <header class="hero">
-  <div class="bg" role="img" data-i18n-attr="aria-label:hero.bgAlt" aria-label="Visualización orientativa de las cuatro casas junto al sendero central, con pinos dispersos"></div>
+  <div class="bg" role="img" data-i18n-attr="aria-label:hero.bgAlt" aria-label="Sendero entre las casas y el jardín"></div>
   <div class="vignette"></div>
   <div class="frame"></div>
   <div class="scroll-hint">Scroll ↓</div>
@@ -1165,42 +1166,53 @@
 <section class="gallery" id="galeria">
   <div class="container">
     <div class="section-label" data-i18n="gallery.sectionLabel">Proyecto — 02</div>
-    <h2 style="font-family:var(--serif); font-weight:400; font-size:clamp(36px,4vw,56px); margin:0 0 8px; letter-spacing:-.01em;" data-i18n-html="gallery.title">Imágenes de <em style="font-style:italic;color:var(--terra)">referencia</em>.</h2>
+    <h2 style="font-family:var(--serif); font-weight:400; font-size:clamp(36px,4vw,56px); margin:0 0 8px; letter-spacing:-.01em;" data-i18n-html="gallery.title">Las casas y el <em style="font-style:italic;color:var(--terra)">jardín</em>.</h2>
 
     <div class="gallery-grid">
-      <figure class="tile t1" data-full="assets/finished-courtyard-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 820px" srcset="assets/finished-courtyard-t1-800.webp 800w, assets/finished-courtyard-t1.webp 1447w">
-        <img loading="lazy" decoding="async" src="assets/finished-courtyard-t1.jpeg" data-i18n-attr="alt:gallery.completed1Alt" alt="Visualización de las casas terminadas desde el acceso central" width="1447" height="1087"></picture><figcaption class="cap" data-i18n="gallery.completed1Cap">El conjunto</figcaption></figure>
-      <figure class="tile t2" data-full="assets/garden-native-tree-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/garden-native-tree-t1-800.webp 800w, assets/garden-native-tree-t1.webp 960w">
-        <img loading="lazy" decoding="async" src="assets/garden-native-tree-t1.jpeg" data-i18n-attr="alt:gallery.nativeTreeAlt" alt="Árbol nativo entre helechos, pastos y flores del jardín" width="960" height="1280"></picture><figcaption class="cap" data-i18n="gallery.nativeTreeCap">Árboles nativos</figcaption></figure>
-      <figure class="tile t1" data-full="assets/finished-deck-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 820px" srcset="assets/finished-deck-t1-800.webp 800w, assets/finished-deck-t1.webp 1447w">
-        <img loading="lazy" decoding="async" src="assets/finished-deck-t1.jpeg" data-i18n-attr="alt:gallery.completed3Alt" alt="Visualización del deck terminado y ventanales de madera" width="1447" height="1087"></picture><figcaption class="cap" data-i18n="gallery.completed3Cap">Deck y luz</figcaption></figure>
-      <figure class="tile t2" data-full="assets/casa-3-selected-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/casa-3-selected-t1-800.webp 800w, assets/casa-3-selected-t1.webp 896w">
-        <img loading="lazy" decoding="async" src="assets/casa-3-selected-t1.jpeg" data-i18n-attr="alt:gallery.variedFacadeAlt" alt="Vista frontal de Casa 3 con madera y vegetación nativa" width="896" height="1195"></picture><figcaption class="cap" data-i18n="gallery.variedFacadeCap">Fachada y jardín</figcaption></figure>
-      <figure class="tile t1" data-full="assets/garden-yellow-flowers-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 820px" srcset="assets/garden-yellow-flowers-t1-800.webp 800w, assets/garden-yellow-flowers-t1.webp 1280w">
-        <img loading="lazy" decoding="async" src="assets/garden-yellow-flowers-t1.jpeg" data-i18n-attr="alt:gallery.yellowFlowersAlt" alt="Flores amarillas entre gramíneas y vegetación del jardín" width="1280" height="960"></picture><figcaption class="cap" data-i18n="gallery.yellowFlowersCap">Jardín en flor</figcaption></figure>
-      <figure class="tile t2" data-full="assets/finished-play-slide-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/finished-play-slide-t1-800.webp 800w, assets/finished-play-slide-t1.webp 1086w">
-        <img loading="lazy" decoding="async" src="assets/finished-play-slide-t1.jpeg" data-i18n-attr="alt:gallery.completed4Alt" alt="Visualización del tobogán existente con su entorno acondicionado" width="1086" height="1448"></picture><figcaption class="cap" data-i18n="gallery.completed4Cap">Juegos entre árboles</figcaption></figure>
-      <figure class="tile t1" data-full="assets/finished-single-house-garden-v2-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 820px" srcset="assets/finished-single-house-garden-v2-t1-800.webp 800w, assets/finished-single-house-garden-v2-t1.webp 1024w">
-        <img loading="lazy" decoding="async" src="assets/finished-single-house-garden-v2-t1.jpeg" data-i18n-attr="alt:gallery.completed5Alt" alt="Visualización de la casa de una planta con fachada terminada" width="1024" height="1024"></picture><figcaption class="cap" data-i18n="gallery.completed5Cap">Una planta</figcaption></figure>
-      <figure class="tile t2" data-full="assets/garden-sea-view-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/garden-sea-view-t1-800.webp 800w, assets/garden-sea-view-t1.webp 960w">
-        <img loading="lazy" decoding="async" src="assets/garden-sea-view-t1.jpeg" data-i18n-attr="alt:gallery.seaViewAlt" alt="Vista al mar entre los árboles y la vegetación de Montoya" width="960" height="1280"></picture><figcaption class="cap" data-i18n="gallery.seaViewCap">Mar entre árboles</figcaption></figure>
-      <figure class="tile t1" data-full="assets/finished-garden-path-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 820px" srcset="assets/finished-garden-path-t1-800.webp 800w, assets/finished-garden-path-t1.webp 1447w">
-        <img loading="lazy" decoding="async" src="assets/finished-garden-path-t1.jpeg" data-i18n-attr="alt:gallery.completed7Alt" alt="Visualización del sendero entre las casas con paisajismo terminado" width="1447" height="1087"></picture><figcaption class="cap" data-i18n="gallery.completed7Cap">Senderos y jardín</figcaption></figure>
-      <figure class="tile t2" data-full="assets/bathroom-03-selected-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/bathroom-03-selected-t1-800.webp 800w, assets/bathroom-03-selected-t1.webp 1280w">
-        <img loading="lazy" decoding="async" src="assets/bathroom-03-selected-t1.jpeg" data-i18n-attr="alt:gallery.completed8Alt" alt="Baño con ducha, revestimientos claros y luz natural" width="1280" height="714"></picture><figcaption class="cap" data-i18n="gallery.completed8Cap">Baño</figcaption></figure>
-      <figure class="tile t2" data-full="assets/finished-play-swing-t1.webp"><picture>
-        <source type="image/webp" sizes="(max-width:900px) calc(100vw - 48px), 400px" srcset="assets/finished-play-swing-t1-800.webp 800w, assets/finished-play-swing-t1.webp 1447w">
-        <img loading="lazy" decoding="async" src="assets/finished-play-swing-t1.jpeg" data-i18n-attr="alt:gallery.completed6Alt" alt="Visualización de la hamaca y los juegos de madera existentes" width="1447" height="1087"></picture><figcaption class="cap" data-i18n="gallery.completed6Cap">Un rincón para jugar</figcaption></figure>
+      <figure class="tile t1" data-full="assets/montoya-1-10.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-10.webp" srcset="assets/montoya-1-10-800.webp 800w, assets/montoya-1-10.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo1" alt="El conjunto" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo1">El conjunto</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-1-14.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-14.webp" srcset="assets/montoya-1-14-800.webp 800w, assets/montoya-1-14.webp 1440w" sizes="(max-width:900px) 100vw, 400px" data-i18n-attr="alt:gallery.photo2" alt="Árboles nativos" width="1440" height="1920">
+        <figcaption class="cap" data-i18n="gallery.photo2">Árboles nativos</figcaption>
+      </figure>
+      <figure class="tile t1" data-full="assets/montoya-2-1.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-2-1.webp" srcset="assets/montoya-2-1-800.webp 800w, assets/montoya-2-1.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo3" alt="Living con salida al deck" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo3">Living con salida al deck</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-1-4.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-4.webp" srcset="assets/montoya-1-4-800.webp 800w, assets/montoya-1-4.webp 1440w" sizes="(max-width:900px) 100vw, 400px" data-i18n-attr="alt:gallery.photo4" alt="Baño con luz natural" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo4">Baño con luz natural</figcaption>
+      </figure>
+      <figure class="tile t1" data-full="assets/montoya-1-1.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-1.webp" srcset="assets/montoya-1-1-800.webp 800w, assets/montoya-1-1.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo5" alt="Cocina y comedor" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo5">Cocina y comedor</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-3-3.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-3-3.webp" srcset="assets/montoya-3-3-800.webp 800w, assets/montoya-3-3.webp 1440w" sizes="(max-width:900px) 100vw, 400px" data-i18n-attr="alt:gallery.photo6" alt="Dormitorio doble" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo6">Dormitorio doble</figcaption>
+      </figure>
+      <figure class="tile t1" data-full="assets/montoya-1-12.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-12.webp" srcset="assets/montoya-1-12-800.webp 800w, assets/montoya-1-12.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo7" alt="Juegos de madera" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo7">Juegos de madera</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-1-15.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-15.webp" srcset="assets/montoya-1-15-800.webp 800w, assets/montoya-1-15.webp 1440w" sizes="(max-width:900px) 100vw, 400px" data-i18n-attr="alt:gallery.photo8" alt="Vista entre los pinos" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo8">Vista entre los pinos</figcaption>
+      </figure>
+      <figure class="tile t1" data-full="assets/montoya-1-13.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-13.webp" srcset="assets/montoya-1-13-800.webp 800w, assets/montoya-1-13.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo9" alt="Senderos del jardín" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo9">Senderos del jardín</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-2-7.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-2-7.webp" srcset="assets/montoya-2-7-800.webp 800w, assets/montoya-2-7.webp 1440w" sizes="(max-width:900px) 100vw, 400px" data-i18n-attr="alt:gallery.photo10" alt="Dormitorio con dos camas" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo10">Dormitorio con dos camas</figcaption>
+      </figure>
+      <figure class="tile t1" data-full="assets/montoya-1-3.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-1-3.webp" srcset="assets/montoya-1-3-800.webp 800w, assets/montoya-1-3.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo11" alt="Dormitorio con ventanal" width="1440" height="960">
+        <figcaption class="cap" data-i18n="gallery.photo11">Dormitorio con ventanal</figcaption>
+      </figure>
     </div>
 
     <div class="gallery-note">
@@ -1219,30 +1231,30 @@
       <p data-i18n="houses.intro">Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.</p>
     </div>
     <div class="bosque-views">
-      <img loading="lazy" src="/assets/finished-garden-path-t1.webp" alt="">
-      <img loading="lazy" src="/assets/finished-play-swing-t1.webp" alt="">
+      <img loading="lazy" src="/assets/montoya-1-13.webp" alt="">
+      <img loading="lazy" src="/assets/montoya-1-12.webp" alt="">
     </div>
     <div class="bosque-homes">
       <article>
-        <img loading="lazy" src="/assets/bosque-1.webp" alt="Casa Bosque 1">
+        <img loading="lazy" src="/assets/montoya-1-0.webp" alt="Casa Bosque 1">
         <h3 data-i18n="houses.house1">Casa 1</h3>
         <p data-i18n="houses.note1">Dos dormitorios en suite en planta baja. Arriba, el living y la cocina se abren a una terraza entre pinos.</p>
         <a href="https://www.airbnb.com/rooms/1824217507955797836" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article>
-        <img loading="lazy" src="/assets/bosque-2.webp" alt="Casa Bosque 2">
+        <img loading="lazy" src="/assets/montoya-2-0.webp" alt="Casa Bosque 2">
         <h3 data-i18n="houses.house2">Casa 2</h3>
         <p data-i18n="houses.note2">En una sola planta, con el living y la cocina abiertos al deck. Un dormitorio en suite a cada extremo y un toilette.</p>
         <a href="https://www.airbnb.com/rooms/1824222408068926525" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article>
-        <img loading="lazy" src="/assets/bosque-3.webp" alt="Casa Bosque 3">
+        <img loading="lazy" src="/assets/montoya-3-0.webp" alt="Casa Bosque 3">
         <h3 data-i18n="houses.house3">Casa 3</h3>
         <p data-i18n="houses.note3">Un deck entre árboles conecta el jardín con el living. Todo en una planta, con dos dormitorios en suite y un toilette.</p>
         <a href="https://www.airbnb.com/rooms/1824222877567065968" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article>
-        <img loading="lazy" src="/assets/bosque-4.webp" alt="Casa Bosque 4">
+        <img loading="lazy" src="/assets/montoya-4-0.webp" alt="Casa Bosque 4">
         <h3 data-i18n="houses.house4">Casa 4</h3>
         <p data-i18n="houses.note4">Dos dormitorios en suite en planta baja. Desde la terraza del living, arriba, se alcanza a ver el mar entre los árboles.</p>
         <a href="https://www.airbnb.com/rooms/1824223360511209608" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
@@ -1627,6 +1639,10 @@
         <div class="foot-people">
           <a href="https://francobeverati.com" target="_blank" rel="noopener" translate="no">Franco Beverati</a>
         </div>
+        <span class="label" data-i18n="footer.buildLabel">Construcción</span>
+        <div class="foot-people">
+          <a href="https://www.instagram.com/mot.constructora/" target="_blank" rel="noopener noreferrer" translate="no">Mot Constructora</a>
+        </div>
       </div>
       <div class="foot-col">
         <span class="label" data-i18n="footer.locLabel">Ubicación</span>
@@ -1816,7 +1832,7 @@
         'meta.description': 'Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.',
         'topbar.opening': 'Apertura 26 de Diciembre',
         'topbar.cta': 'Consultas',
-        'hero.bgAlt': 'Visualización orientativa de las cuatro casas junto al sendero central, con pinos dispersos',
+        'hero.bgAlt': 'Sendero entre las casas y el jardín',
         'hero.title': 'Entre pinos<br>y <em>el mar</em>.',
         'hero.location': 'Ubicación',
         'hero.project': 'Proyecto',
@@ -1836,18 +1852,21 @@
         "intro.specCapacityDetail": "Máximo por casa · Hasta 16 personas en el complejo, distribuidas en 4 casas",
         'intro.specOpening': 'Apertura',
         'intro.specOpeningValue': '26 de Diciembre',
+        'gallery.photo1': 'El conjunto',
+        'gallery.photo2': 'Árboles nativos',
+        'gallery.photo3': 'Living con salida al deck',
+        'gallery.photo4': 'Baño con luz natural',
+        'gallery.photo5': 'Cocina y comedor',
+        'gallery.photo6': 'Dormitorio doble',
+        'gallery.photo7': 'Juegos de madera',
+        'gallery.photo8': 'Vista entre los pinos',
+        'gallery.photo9': 'Senderos del jardín',
+        'gallery.photo10': 'Dormitorio con dos camas',
+        'gallery.photo11': 'Dormitorio con ventanal',
         'gallery.sectionLabel': 'Proyecto — 02',
-        'gallery.title': 'Imágenes de <em style="font-style:italic;color:var(--terra)">referencia</em>.',
+        'gallery.title': 'Las casas y el <em style="font-style:italic;color:var(--terra)">jardín</em>.',
         'gallery.noteArch': 'Arquitectura · <span translate="no">Franco Beverati</span>',
-        'gallery.variedFacadeAlt': 'Vista frontal de Casa 3 con madera y vegetación nativa',
-        'gallery.variedFacadeCap': 'Fachada y jardín',
         'gallery.noteCount': '11 imágenes seleccionadas · 2026',
-        "gallery.nativeTreeAlt": "Árbol nativo entre helechos, pastos y flores del jardín",
-        "gallery.nativeTreeCap": "Árboles nativos",
-        "gallery.yellowFlowersAlt": "Flores amarillas entre gramíneas y vegetación del jardín",
-        "gallery.yellowFlowersCap": "Jardín en flor",
-        "gallery.seaViewAlt": "Vista al mar entre los árboles y la vegetación de Montoya",
-        "gallery.seaViewCap": "Mar entre árboles",
         "layouts.twoHomes": "Casas 1 y 4",
         "layouts.twoTitle": "La vida en dos plantas.",
         "layouts.twoCopy": "Dos dormitorios con baño en suite en planta baja. Arriba, el living y la cocina comparten un espacio integrado.",
@@ -1942,20 +1961,6 @@
         "form.sourcePassing": "Pasando por el lugar",
         "form.sourceAgency": "Inmobiliaria",
         "form.sourceOther": "Otro",
-        "gallery.completed1Alt": "Visualización de las casas terminadas desde el acceso central",
-        "gallery.completed1Cap": "El conjunto",
-        "gallery.completed3Alt": "Visualización del deck terminado y ventanales de madera",
-        "gallery.completed3Cap": "Deck y luz",
-        "gallery.completed4Alt": "Visualización del tobogán existente con su entorno acondicionado",
-        "gallery.completed4Cap": "Juegos entre árboles",
-        "gallery.completed5Alt": "Visualización de la casa de una planta con fachada terminada",
-        "gallery.completed5Cap": "Una planta",
-        "gallery.completed6Alt": "Visualización de la hamaca y los juegos de madera existentes",
-        "gallery.completed6Cap": "Un rincón para jugar",
-        "gallery.completed7Alt": "Visualización del sendero entre las casas con paisajismo terminado",
-        "gallery.completed7Cap": "Senderos y jardín",
-        "gallery.completed8Alt": "Baño con ducha, revestimientos claros y luz natural",
-        "gallery.completed8Cap": "Baño",
         'form.reason': 'Motivo',
         'form.reasonInfo': 'Saber más del proyecto',
         'form.reasonRent': 'Alquiler verano',
@@ -1967,6 +1972,7 @@
         'form.sending': 'Enviando…',
         'form.ok': '¡Gracias! Te escribimos pronto.',
         'form.err': 'No se pudo enviar. Probá de nuevo o escribinos por email.',
+        'footer.buildLabel': 'Construcción',
         'footer.archLabel': 'Arquitectura y dirección de obra',
         'footer.locLabel': 'Ubicación',
         'footer.hostsLink': 'Sobre los hosts',
@@ -1981,7 +1987,7 @@
         'meta.description': 'Four homes for up to 4 guests each in Montoya, La Barra, around 500 m from the beach. Summer, winter and annual rentals. Opening December 26, 2026.',
         'topbar.opening': 'Opening December 26',
         'topbar.cta': 'Enquiries',
-        'hero.bgAlt': 'Indicative visualization of four homes along a central path with scattered pines',
+        'hero.bgAlt': 'Garden path between the houses',
         'hero.title': 'Among pines<br>and <em>the sea</em>.',
         'hero.location': 'Location',
         'hero.project': 'Project',
@@ -2001,18 +2007,21 @@
         "intro.specCapacityDetail": "Maximum per home · Up to 16 guests across the 4 homes",
         'intro.specOpening': 'Opening',
         'intro.specOpeningValue': 'December 26',
+        'gallery.photo1': 'The grounds',
+        'gallery.photo2': 'Native trees',
+        'gallery.photo3': 'Living room opening onto the deck',
+        'gallery.photo4': 'Sunlit bathroom',
+        'gallery.photo5': 'Kitchen and dining area',
+        'gallery.photo6': 'Double bedroom',
+        'gallery.photo7': 'Wooden playground',
+        'gallery.photo8': 'View through the pines',
+        'gallery.photo9': 'Garden paths',
+        'gallery.photo10': 'Twin bedroom',
+        'gallery.photo11': 'Bedroom with a picture window',
         'gallery.sectionLabel': 'Project — 02',
-        'gallery.title': '<em style="font-style:italic;color:var(--terra)">Reference</em> images.',
+        'gallery.title': 'The houses and <em style="font-style:italic;color:var(--terra)">garden</em>.',
         'gallery.noteArch': 'Architecture · <span translate="no">Franco Beverati</span>',
-        'gallery.variedFacadeAlt': 'Front view of House 3 with timber and native planting',
-        'gallery.variedFacadeCap': 'Facade and garden',
         'gallery.noteCount': '11 selected images · 2026',
-        "gallery.nativeTreeAlt": "Native tree among ferns, grasses and garden flowers",
-        "gallery.nativeTreeCap": "Native trees",
-        "gallery.yellowFlowersAlt": "Yellow flowers among grasses and garden greenery",
-        "gallery.yellowFlowersCap": "Garden in bloom",
-        "gallery.seaViewAlt": "Sea view through the trees and greenery of Montoya",
-        "gallery.seaViewCap": "Sea through the trees",
         "layouts.twoHomes": "Houses 1 & 4",
         "layouts.twoTitle": "Life on two floors.",
         "layouts.twoCopy": "Two bedrooms, each with an en suite bathroom, on the ground floor. Upstairs, the living room and kitchen share an open space.",
@@ -2107,20 +2116,6 @@
         "form.sourcePassing": "Walking or driving past",
         "form.sourceAgency": "Real estate agency",
         "form.sourceOther": "Other",
-        "gallery.completed1Alt": "Visualization of the completed homes from the central access",
-        "gallery.completed1Cap": "The homes",
-        "gallery.completed3Alt": "Visualization of the finished deck and timber-framed glazing",
-        "gallery.completed3Cap": "Deck and light",
-        "gallery.completed4Alt": "Visualization of the existing slide with a finished landscape",
-        "gallery.completed4Cap": "Play among the trees",
-        "gallery.completed5Alt": "Visualization of the completed single-story house",
-        "gallery.completed5Cap": "One floor",
-        "gallery.completed6Alt": "Visualization of the existing swing and timber play structure",
-        "gallery.completed6Cap": "A place to play",
-        "gallery.completed7Alt": "Visualization of the path between the homes with completed planting",
-        "gallery.completed7Cap": "Paths and garden",
-        "gallery.completed8Alt": "Bathroom with shower, light finishes and natural daylight",
-        "gallery.completed8Cap": "Bathroom",
         'form.reason': 'Reason',
         'form.reasonInfo': 'Learn more about the project',
         'form.reasonRent': 'Summer rental',
@@ -2132,6 +2127,7 @@
         'form.sending': 'Sending…',
         'form.ok': 'Thanks! We\'ll be in touch soon.',
         'form.err': "Couldn't send. Try again or email us.",
+        'footer.buildLabel': 'Construction',
         'footer.archLabel': 'Architecture and construction supervision',
         'footer.locLabel': 'Location',
         'footer.hostsLink': 'About your hosts',
