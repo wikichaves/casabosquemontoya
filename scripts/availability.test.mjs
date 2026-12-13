@@ -1,0 +1,31 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {packagesFor} from '../availability.js';
+const houses = [1,2,3,4].map(id=>({id,capacity:4,pets:id!==1}));
+const group = {adults:2,children:6,infants:1,pets:0};
+test('eight guests get the six distinct pairs',()=>{
+  const options=packagesFor(houses,group);
+  assert.equal(options.length,6);
+  for(const option of options) {
+    assert.equal(option.length,2);
+    for(const key of Object.keys(group)) assert.equal(option.reduce((n,h)=>n+h[key],0),group[key]);
+    assert.ok(option.every(h=>h.adults>=1 && h.adults+h.children===4));
+  }
+});
+test('pets require separate eligible houses',()=>{
+  assert.equal(packagesFor(houses,{...group,pets:2}).length,3);
+  assert.deepEqual(packagesFor(houses,{...group,pets:3}),[]);
+});
+test('no inventory and insufficient adults',()=>{
+  assert.deepEqual(packagesFor([],group),[]);
+  assert.deepEqual(packagesFor(houses,{...group,adults:1}),[]);
+});
+test('only the smallest groups are returned',()=>{
+  assert.equal(packagesFor(houses,{...group,children:2})[0].length,1);
+  assert.equal(packagesFor(houses,{...group,adults:10})[0].length,4);
+});
+test('six gallery rows alternate landscape and portrait',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  assert.equal([...html.matchAll(/<figure class="tile t(\d)"/g)].map(m=>m[1]).join(''),'122112211221');
+});
