@@ -174,18 +174,25 @@
     transition: color 400ms ease;
   }
   .topbar.on-light{ color: var(--ink); }
-  .topbar .dot{
-    display:inline-block; width:7px; height:7px; border-radius:50%;
-    background:#c66a43; margin-right:8px; vertical-align:middle;
-    animation:pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse{
-    0%,100%{opacity:.4}
-    50%{opacity:1}
-  }
   .topbar > *{pointer-events:auto}
-  .topbar-cta{display:inline-flex; align-items:center; min-height:44px}
-  #form{scroll-margin-top:90px}
+  .topbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+  .topbar-brand{font:700 24px/1 Georgia,serif;text-transform:none;letter-spacing:-.055em;gap:9px;white-space:nowrap}
+  .topbar-brand svg{width:52px;height:auto}
+  .topbar-links{display:flex;align-items:center;gap:24px}
+  .topbar-links a:first-child:hover{text-decoration:underline;text-underline-offset:4px}
+  .topbar .topbar-cta{background:#f1e8d6;color:var(--ink);padding:0 18px;border-radius:30px}
+  .topbar.on-light .topbar-cta{background:var(--ink);color:#f1e8d6}
+  .topbar:not(.on-light){background:linear-gradient(rgba(9,28,30,.38),transparent);text-shadow:0 1px 4px #10252788}
+  .topbar .topbar-cta{text-shadow:none}
+  #form,#disponibilidad{scroll-margin-top:90px}
+  @media(max-width:600px){
+    .topbar.topbar{padding:8px 12px;font-size:10px;letter-spacing:0}
+    .topbar-brand{font-size:18px;gap:5px}
+    .topbar-brand svg{width:34px}
+    .topbar-links{gap:12px}
+    .topbar .topbar-cta{padding:0 10px}
+  }
+  @media(max-width:359px){.topbar-brand svg{display:none}}
 
   /* ——— hero ——— */
   .hero{
@@ -857,8 +864,6 @@
   }
 
   @media (max-width: 400px){
-    /* second topbar label collides with the opening date on narrow phones */
-    .topbar .topbar-loc{display:none}
   }
 
   /* fade-in on scroll */
@@ -868,7 +873,6 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .reveal{opacity:1; transform:none; transition:none}
-    .topbar .dot{animation:none; opacity:1}
     .tile img,.tile:hover img{transition:none; transform:none}
     .lightbox,.lightbox__inner,.lightbox__img{transition:none}
   }
@@ -1118,13 +1122,22 @@
 </head>
 <body>
 
-<div class="topbar">
-  <span><span class="dot"></span><span data-i18n="topbar.opening">Apertura 26 de Diciembre</span></span>
-  <a class="topbar-cta" href="#disponibilidad" data-i18n="topbar.cta">Disponibilidad</a>
-</div>
+<nav class="topbar">
+  <a class="topbar-brand" href="#inicio" translate="no">
+    <svg viewBox="0 0 64 44" fill="currentColor" aria-hidden="true">
+      <path d="M1 14Q1 9 8 9Q10 4 18 5Q24 0 33 3Q39 1 44 5Q53 5 56 10Q57 13 47 12L32 13Q16 18 10 35L9 42H4Q5 29 15 20L7 15ZM12 15L17 18L23 14Z" fill-rule="evenodd"/>
+      <path d="M19 29V18L29 21V29H25V25H23V29ZM34 29V23L40 18L46 23V29H42V25H39V29ZM13 43V36L20 31L27 36V43H22V38H19V43ZM34 43V34L47 31V43H42V38H39V43Z"/>
+    </svg>
+    casa bosque
+  </a>
+  <div class="topbar-links">
+    <a href="#form" data-i18n="topbar.contact">Contacto</a>
+    <a class="topbar-cta" href="#disponibilidad" data-i18n="topbar.cta">Disponibilidad</a>
+  </div>
+</nav>
 
 <!-- ——— HERO ——— -->
-<header class="hero">
+<header class="hero" id="inicio">
   <div class="bg" role="img" data-i18n-attr="aria-label:hero.bgAlt" aria-label="Sendero entre las casas y el jardín"></div>
   <div class="vignette"></div>
   <div class="frame"></div>
@@ -1897,7 +1910,7 @@
         'language.label': 'Idioma',
         'meta.title': 'Casa Bosque Montoya | Alquiler de casas en La Barra',
         'meta.description': 'Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.',
-        'topbar.opening': 'Apertura 26 de Diciembre',
+        'topbar.contact': 'Contacto',
         'topbar.cta': 'Disponibilidad',
         'hero.bgAlt': 'Sendero entre las casas y el jardín',
         'hero.title': 'Entre pinos<br>y <em>el mar</em>.',
@@ -2052,7 +2065,7 @@
         'language.label': 'Language',
         'meta.title': 'Casa Bosque Montoya | Holiday homes in La Barra',
         'meta.description': 'Four homes for up to 4 guests each in Montoya, La Barra, around 500 m from the beach. Summer, winter and annual rentals. Opening December 26, 2026.',
-        'topbar.opening': 'Opening December 26',
+        'topbar.contact': 'Contact',
         'topbar.cta': 'Availability',
         'hero.bgAlt': 'Garden path between the houses',
         'hero.title': 'Among pines<br>and <em>the sea</em>.',
