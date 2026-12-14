@@ -29,3 +29,18 @@ test('six gallery rows alternate landscape and portrait',async()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   assert.equal([...html.matchAll(/<figure class="tile t(\d)"/g)].map(m=>m[1]).join(''),'122112211221');
 });
+
+import {searchUrl,readParty} from '../availability.js';
+test('shared filters round trip and clearing preserves unrelated params',()=>{
+  const values={checkIn:'2026-12-31',checkOut:'2027-01-04',...group};
+  const original='https://casabosquemontoya.com/?utm_source=test';
+  const url=new URL(searchUrl(original,values));
+  assert.equal(url.hash,'#disponibilidad');
+  assert.deepEqual(readParty(url.searchParams),group);
+  for(const key of Object.keys(values)) assert.equal(url.searchParams.get(key),String(values[key]));
+  assert.equal(searchUrl(url.href,null),original);
+});
+test('invalid parties cannot trigger searches from a link',()=>{
+  for(const q of ['adults=0','children=16','adults=15&children=2','pets=5','infants=-1','adults=NaN'])
+    assert.equal(readParty(new URLSearchParams(q)),null);
+});

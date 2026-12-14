@@ -30,7 +30,32 @@ function packagesFor(houses, party) {
   return results;
 }
 
-if (typeof module !== 'undefined') module.exports = { packagesFor };
+const defaults = {adults:1,children:0,infants:0,pets:0};
+const filters = ['checkIn','checkOut',...Object.keys(defaults)];
+
+function searchUrl(href,values) {
+  const url = new URL(href);
+  for (const key of filters) {
+    if (values && values[key] !== '') url.searchParams.set(key,values[key]);
+    else url.searchParams.delete(key);
+  }
+  if (values) url.hash = 'disponibilidad';
+  else if (url.hash === '#disponibilidad') url.hash = '';
+  return url.href;
+}
+
+function readParty(params) {
+  const party = {...defaults};
+  for (const key of Object.keys(defaults)) {
+    if (!params.has(key)) continue;
+    const value = params.get(key);
+    if (!/^\d{1,2}$/.test(value)) return null;
+    party[key] = Number(value);
+  }
+  return party.adults && party.adults+party.children<=16 && party.infants<=16 && party.pets<=4 ? party : null;
+}
+
+if (typeof module !== 'undefined') module.exports = { packagesFor, searchUrl, readParty };
 if (typeof document !== 'undefined') {
   const form = document.querySelector('#disponibilidad');
   const grid = document.querySelector('.bosque-homes');
@@ -44,7 +69,13 @@ if (typeof document !== 'undefined') {
   end.max = plus(today,366);
   start.max = plus(end.max,-3);
   const t = (es,en) => document.documentElement.lang === 'en' ? en : es;
-  const party = {adults:1,children:0,infants:0,pets:0};
+  const party = {...defaults};
+  function updateUrl(clear=false) {
+    const values = clear ? null : {checkIn:start.value,checkOut:end.value,...party};
+    const href = searchUrl(location.href,values);
+    if (location.href !== href) history.replaceState(history.state,'',href);
+    form.querySelector('[type=reset]').hidden = clear;
+  }
   let pending;
   function resetResults() {
     pending?.abort(); pending = null;
@@ -73,7 +104,7 @@ if (typeof document !== 'undefined') {
         const max = [16-party.children,16-party.adults,16,4][i];
         button.disabled = j ? party[key]>=max : party[key]<=Number(i===0);
         button.setAttribute('aria-label',(j?t('Sumar','Add'):t('Restar','Remove'))+' '+name);
-        button.onclick = () => {party[key]+=j?1:-1; resetResults(); labels();};
+        button.onclick = () => {party[key]+=j?1:-1; resetResults(); labels(); updateUrl();};
       });
     });
     form.querySelector('[type=submit]').textContent=t('Buscar','Search');
@@ -84,20 +115,28 @@ if (typeof document !== 'undefined') {
   labels();
   form.hidden=false;
   resetResults();
-  new MutationObserver(()=>{resetResults(); labels();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(()=>{
+    labels();
+    if (pending || grid.style.display==='none') {
+      if (form.checkValidity()) form.requestSubmit();
+    }
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   form.oninput = () => {
     resetResults();
     if (end.value && end.value < end.min) end.value = '';
+    updateUrl();
   };
   form.onreset = e => {
     e.preventDefault();
     start.value=end.value='';
-    Object.assign(party,{adults:1,children:0,infants:0,pets:0});
+    Object.assign(party,defaults);
+    updateUrl(true);
     labels(); resetResults();
   };
   form.onsubmit = async e => {
     e.preventDefault();
     resetResults();
+    updateUrl();
     const controller = pending = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),20000);
     const dates = new URLSearchParams({checkIn:start.value,checkOut:end.value});
@@ -161,6 +200,23 @@ if (typeof document !== 'undefined') {
       }
     }
   };
+
+  const params = new URLSearchParams(location.search);
+  if (params.has('checkIn') || params.has('checkOut') ||
+      (location.hash === '#disponibilidad' && filters.some(key=>params.has(key)))) {
+    const group = readParty(params);
+    if (group) Object.assign(party,group);
+    for (const field of [start,end]) {
+      const date = params.get(field.name);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) field.value = date;
+    }
+    labels();
+    resetResults();
+    form.querySelector('[type=reset]').hidden=false;
+    if (group && form.checkValidity()) form.requestSubmit();
+    else message.textContent=t('Revisá las fechas y los huéspedes del enlace.','Check the dates and guests in the link.');
+    requestAnimationFrame(()=>form.scrollIntoView({block:'start',behavior:'instant'}));
+  }
 }
 
 // Bind on first interaction so cloned package cards work without preloading interiors.
