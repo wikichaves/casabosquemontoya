@@ -799,7 +799,7 @@
   }
   .foot-grid{
     display:grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap:48px;
     padding-bottom:48px;
     border-bottom:1px solid rgba(241,232,214,.15);
@@ -820,7 +820,6 @@
   }
   .foot-col a:hover{border-bottom-color:#e9c9a6}
   .foot-people{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 8px}
-  .foot-people + .label{margin-top:28px}
   .foot-people a{white-space:nowrap}
   .foot-conjunction{font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6}
   .foot-col p{
@@ -1717,10 +1716,12 @@
   <div class="container">
     <div class="foot-grid">
       <div class="foot-col">
-        <span class="label" data-i18n="footer.archLabel">Arquitectura y dirección de obra</span>
+        <span class="label" data-i18n="footer.archLabel">Arquitectura y dirección</span>
         <div class="foot-people">
           <a href="https://francobeverati.com/" target="_blank" rel="noopener" translate="no">Franco Beverati</a>
         </div>
+      </div>
+      <div class="foot-col">
         <span class="label" data-i18n="footer.buildLabel">Construcción</span>
         <div class="foot-people">
           <a href="https://www.instagram.com/mot.constructora/" target="_blank" rel="noopener noreferrer" translate="no">Mot Constructora</a>
@@ -2064,7 +2065,7 @@
         'form.ok': '¡Gracias! Te escribimos pronto.',
         'form.err': 'No se pudo enviar. Probá de nuevo o escribinos por email.',
         'footer.buildLabel': 'Construcción',
-        'footer.archLabel': 'Arquitectura y dirección de obra',
+        'footer.archLabel': 'Arquitectura y dirección',
         'footer.locLabel': 'Ubicación',
         'footer.hostsLink': 'Sobre los hosts',
         'lightbox.label': 'Galería ampliada',
@@ -2219,7 +2220,7 @@
         'form.ok': 'Thanks! We\'ll be in touch soon.',
         'form.err': "Couldn't send. Try again or email us.",
         'footer.buildLabel': 'Construction',
-        'footer.archLabel': 'Architecture and construction supervision',
+        'footer.archLabel': 'Architecture and supervision',
         'footer.locLabel': 'Location',
         'footer.hostsLink': 'About your hosts',
         'lightbox.label': 'Expanded gallery',
