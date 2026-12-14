@@ -1,6 +1,10 @@
 // Vercel Pro: two properties per event. Never forward URLs or form contents.
 (() => {
+  let pendingConversion;
   function track(name, data = {}) {
+    if (name === 'Resultado') {
+      pendingConversion = ['casas', 'paquetes', 'parcial'].includes(data.estado) ? data.origen : undefined;
+    }
     try {
       window.va?.('event', {name, data});
     } catch {
@@ -27,6 +31,10 @@
       if (!house) return;
       const origin = link.closest('.package') ? 'paquete' : link.closest('#matches') ? 'resultado' : 'catalogo';
       track('Airbnb', {casa: Number(house[1]), origen: origin});
+      if (origin !== 'catalogo' && pendingConversion) {
+        track('Busqueda a Airbnb', {origen: pendingConversion, tipo: origin});
+        pendingConversion = undefined;
+      }
       return;
     }
     let destination = destinations.get(hostname);
