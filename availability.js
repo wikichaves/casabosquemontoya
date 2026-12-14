@@ -158,7 +158,7 @@ if (typeof document !== 'undefined') {
     form.querySelector('[type=submit]').textContent=t('Buscar','Search');
     form.querySelector('[type=reset]').textContent=t('Limpiar búsqueda','Clear search');
     form.querySelector('h3').textContent=t('Buscar disponibilidad','Check availability');
-    form.querySelector('p').textContent=t('Mínimo 3 noches · Hasta 4 huéspedes por casa, sin contar bebés.','Minimum 3 nights · Up to 4 guests per house, excluding infants.');
+    form.querySelector('p').textContent=t('Mínimo 3 noches · Hasta 4 huéspedes por casa.','Minimum 3 nights · Up to 4 guests per house.');
   }
   labels();
   form.hidden=false;
