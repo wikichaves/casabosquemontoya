@@ -6,11 +6,11 @@
 <title data-i18n="meta.title">Casa Bosque Montoya | Alquiler de casas en La Barra</title>
 <meta name="description" data-i18n-attr="content:meta.description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
 <link rel="canonical" href="https://casabosquemontoya.com/">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/icon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/icon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/identidad/icon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/identidad/icon-96.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/assets/identidad/icon-180.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/icon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/icon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/identidad/icon-48.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/identidad/icon-96.png?v=2">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/assets/identidad/icon-180.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <!-- hero is a CSS background, so the browser can't discover it early — preload it for LCP.
      type= lets browsers without WebP skip these and take the jpeg from the CSS fallback.
@@ -231,7 +231,14 @@
     opacity:.9;
     margin-bottom:24px;
   }
+  .hero h1::before{
+    content:""; position:absolute; pointer-events:none; z-index:-1;
+    inset:-2em -2em -1.8em -3em;
+    background:radial-gradient(ellipse at 41% 49%,rgba(13,25,28,.64) 0%,rgba(13,25,28,.51) 34%,transparent 72%);
+  }
   .hero h1{
+    position:relative; isolation:isolate;
+    text-shadow:0 1px 5px rgba(13,25,28,.3);
     font-family:var(--serif);
     font-weight:400;
     font-size: clamp(56px, 9vw, 148px);
@@ -772,7 +779,7 @@
     font-size:12px;
     letter-spacing:.04em;
   }
-  .foot-emblem{width:clamp(128px,13vw,180px);height:auto;border-radius:50%;display:block}
+  .foot-emblem{width:clamp(108px,11vw,144px);height:auto;display:block}
   .foot-grid{
     display:grid;
     grid-template-columns: .8fr 1.2fr 1fr;
@@ -1684,7 +1691,7 @@
 <footer>
   <div class="container">
     <div class="foot-grid">
-      <img class="foot-emblem" src="/assets/identidad/bosque.webp" width="384" height="384" alt="Casa Bosque Montoya" loading="lazy">
+      <img class="foot-emblem" src="/assets/identidad/bosque.webp?v=2" width="384" height="384" alt="Casa Bosque Montoya" loading="lazy">
       <div class="foot-col">
         <span class="label" data-i18n="footer.archLabel">Arquitectura y dirección de obra</span>
         <div class="foot-people">
@@ -1697,7 +1704,7 @@
       </div>
       <div class="foot-col">
         <span class="label" data-i18n="footer.locLabel">Ubicación</span>
-        <span style="font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6" translate="no">Montoya<br>La Barra<br>Maldonado<br>Uruguay</span>
+        <span style="font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6" translate="no">Montoya, La Barra<br>Maldonado, Uruguay</span>
       </div>
     </div>
 
