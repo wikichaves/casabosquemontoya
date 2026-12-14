@@ -10,8 +10,8 @@
 <!-- hero is a CSS background, so the browser can't discover it early — preload it for LCP.
      type= lets browsers without WebP skip these and take the jpeg from the CSS fallback.
      media= must mirror the .hero .bg breakpoint, or a phone preloads the wide file too. -->
-<link rel="preload" as="image" href="/assets/montoya-1-11.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/montoya-1-11-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-11-v2-1440.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-11-v2-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Casa Bosque Montoya">
@@ -195,7 +195,7 @@
     position:absolute; inset:0;
     background-image:url('assets/montoya-1-11.jpeg');
     /* second declaration wins where image-set() is supported; older engines keep the jpeg above */
-    background-image:image-set(url('assets/montoya-1-11.webp') type('image/webp'),
+    background-image:image-set(url('assets/montoya-1-11-v2-1440.webp') type('image/webp'),
                                url('assets/montoya-1-11.jpeg') type('image/jpeg'));
     background-size:cover;
     background-position:center 45%;
@@ -800,7 +800,7 @@
     .hero{height:auto; min-height:100vh; min-height:100svh}
     .hero .bg{
       background-image:url('assets/montoya-1-11.jpeg');
-      background-image:image-set(url('assets/montoya-1-11-800.webp') type('image/webp'),
+      background-image:image-set(url('assets/montoya-1-11-v2-800.webp') type('image/webp'),
                                  url('assets/montoya-1-11.jpeg') type('image/jpeg'));
       background-position:52% center;
     }
@@ -1234,8 +1234,8 @@
       <p data-i18n="houses.intro">Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.</p>
     </div>
     <div class="bosque-views">
-      <img loading="lazy" src="/assets/montoya-1-13.webp" alt="">
-      <img loading="lazy" src="/assets/montoya-1-12.webp" alt="">
+      <img loading="lazy" src="/assets/montoya-1-13.webp" decoding="async" srcset="/assets/montoya-1-13-800.webp 800w, /assets/montoya-1-13.webp 1440w" sizes="60vw" alt="">
+      <img loading="lazy" src="/assets/montoya-1-12.webp" decoding="async" srcset="/assets/montoya-1-12-800.webp 800w, /assets/montoya-1-12.webp 1440w" sizes="38vw" alt="">
     </div>
     <form id="disponibilidad" hidden>
       <h3>Buscar disponibilidad</h3>
@@ -1257,25 +1257,25 @@
     <div id="matches"></div>
     <div class="bosque-homes">
       <article data-listing="1824217507955797836">
-        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya1?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-1-0.webp" alt="Casa Bosque 1"></a>
+        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya1?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-1-0.webp" decoding="async" srcset="/assets/montoya-1-0-v2-480.webp 480w, /assets/montoya-1-0-v2-800.webp 800w" sizes="auto, (max-width:560px) 94vw, (max-width:1000px) 46vw, 23vw" alt="Casa Bosque 1"></a>
         <h3 data-i18n="houses.house1">Casa 1</h3>
         <p data-i18n="houses.note1">Dos dormitorios en suite en planta baja. Arriba, el living y la cocina se abren a una terraza entre pinos.</p>
         <a href="https://airbnb.com/h/casabosquemontoya1?currency=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article data-listing="1824222408068926525">
-        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya2?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-2-0.webp" alt="Casa Bosque 2"></a>
+        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya2?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-2-0.webp" decoding="async" srcset="/assets/montoya-2-0-v2-480.webp 480w, /assets/montoya-2-0-v2-800.webp 800w" sizes="auto, (max-width:560px) 94vw, (max-width:1000px) 46vw, 23vw" alt="Casa Bosque 2"></a>
         <h3 data-i18n="houses.house2">Casa 2</h3>
         <p data-i18n="houses.note2">En una sola planta, con el living y la cocina abiertos al deck. Un dormitorio en suite a cada extremo y un toilette.</p>
         <a href="https://airbnb.com/h/casabosquemontoya2?currency=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article data-listing="1824222877567065968">
-        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya3?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-3-0.webp" alt="Casa Bosque 3"></a>
+        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya3?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-3-0.webp" decoding="async" srcset="/assets/montoya-3-0-v2-480.webp 480w, /assets/montoya-3-0-v2-800.webp 800w" sizes="auto, (max-width:560px) 94vw, (max-width:1000px) 46vw, 23vw" alt="Casa Bosque 3"></a>
         <h3 data-i18n="houses.house3">Casa 3</h3>
         <p data-i18n="houses.note3">Un deck entre árboles conecta el jardín con el living. Todo en una planta, con dos dormitorios en suite y un toilette.</p>
         <a href="https://airbnb.com/h/casabosquemontoya3?currency=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
       <article data-listing="1824223360511209608">
-        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya4?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-4-0.webp" alt="Casa Bosque 4"></a>
+        <a class="house-photo" href="https://airbnb.com/h/casabosquemontoya4?currency=USD" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="/assets/montoya-4-0.webp" decoding="async" srcset="/assets/montoya-4-0-v2-480.webp 480w, /assets/montoya-4-0-v2-800.webp 800w" sizes="auto, (max-width:560px) 94vw, (max-width:1000px) 46vw, 23vw" alt="Casa Bosque 4"></a>
         <h3 data-i18n="houses.house4">Casa 4</h3>
         <p data-i18n="houses.note4">Dos dormitorios en suite en planta baja. Desde la terraza del living, arriba, se alcanza a ver el mar entre los árboles.</p>
         <a href="https://airbnb.com/h/casabosquemontoya4?currency=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
