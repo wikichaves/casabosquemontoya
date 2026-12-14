@@ -60,3 +60,17 @@
   #matches[aria-busy="true"]::before {animation:calendar-loading 1s ease-in-out infinite alternate}
 }
 @keyframes calendar-loading {to {opacity:.45}}
+
+.counter > span{position:relative}
+.counter strong{display:inline}
+.counter .guest-info{
+  display:inline-grid;place-items:center;vertical-align:middle;
+  width:28px;height:28px;margin:-4px 0;border:0;padding:0;
+}
+.guest-info:focus-visible{outline:2px solid currentColor}
+.counter .guest-tip{
+  position:absolute;z-index:5;left:0;bottom:100%;
+  width:min(244px,80vw);box-sizing:border-box;padding:12px 14px;
+  background:var(--ink);color:var(--sand);font:14px/1.45 var(--sans);
+  border-radius:6px;box-shadow:0 4px 14px #0002;
+}
