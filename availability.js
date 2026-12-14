@@ -87,20 +87,68 @@ if (typeof document !== 'undefined') {
     form.querySelector('[type=reset]').hidden = true;
     end.min = plus(start.value || start.min,3);
   }
+  const infoButtons = [];
+  function closeInfo(except) {
+    for (const button of infoButtons) {
+      if (button !== except) button.nextElementSibling.hidden = true;
+    }
+  }
+  document.addEventListener('pointerdown', e=>{
+    if (!e.target.closest('.guest-info, .guest-tip')) closeInfo();
+  });
+  document.addEventListener('keydown', e=>{
+    if (e.key === 'Escape') closeInfo();
+  });
+  function guestInfo(row,key,name,text) {
+    let button = row.querySelector('.guest-info');
+    if (!button) {
+      button = document.createElement('button');
+      button.type='button';
+      button.className='guest-info';
+      button.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8.2"/><path stroke-linecap="round" d="M10 9v5M10 6v.25"/></svg>';
+      const tip = document.createElement('span');
+      tip.className='guest-tip';
+      tip.id='tip-'+key;
+      tip.hidden=true;
+      tip.setAttribute('role','tooltip');
+      button.setAttribute('aria-describedby',tip.id);
+      row.querySelector('strong').after(button,tip);
+      infoButtons.push(button);
+      const show = () => { closeInfo(button); tip.hidden=false; };
+      let openOnPress=false;
+      button.onpointerdown=()=>{ openOnPress=!tip.hidden; };
+      button.onfocus=()=>{ if (button.matches(':focus-visible')) show(); };
+      button.onblur=()=>{ tip.hidden=true; };
+      button.onpointerenter=e=>{ if (e.pointerType==='mouse') show(); };
+      button.parentElement.onpointerleave=e=>{
+        if (e.pointerType==='mouse' && !button.matches(':focus-visible')) tip.hidden=true;
+      };
+      button.onclick=e=>{
+        if (e.pointerType==='touch' && openOnPress) tip.hidden=true;
+        else show();
+      };
+    }
+    button.setAttribute('aria-label',t('Información sobre ','Information about ')+name.toLowerCase());
+    button.nextElementSibling.textContent=text;
+  }
   function labels() {
     const copy = [
       [t('Adultos','Adults'),t('13 años o más','Ages 13+')],
-      [t('Niños','Children'),t('De 2 a 12 años','Ages 2–12')],
-      [t('Bebés','Infants'),t('Menores de 2 años','Under 2')],
-      [t('Mascotas','Pets'),t('Una por casa','One per house')]
+      [t('Niños','Children'),t('De 2 a 12 años','Ages 2–12'),
+        t('Los niños pagan lo mismo que los adultos. Saber cuántos son nos ayuda a distribuir mejor las camas.','Children pay the same rate as adults. Knowing how many are coming helps us plan sleeping arrangements.')],
+      [t('Bebés','Infants'),t('Menores de 2 años','Under 2'),
+        t('Los bebés se alojan sin costo adicional.','Infants stay at no extra charge.')],
+      [t('Mascotas','Pets'),t('Una por casa','One per house'),
+        t('USD 10 por día por mascota. Máximo una mascota por casa.','USD 10 per pet per day. Maximum one pet per house.')]
     ];
     form.querySelectorAll('.counter').forEach((row,i) => {
       const key = Object.keys(party)[i];
-      const [name,hint] = copy[i];
+      const [name,hint,info] = copy[i];
+      if (info) guestInfo(row,key,name,info);
       row.querySelector('strong').textContent = name;
       row.querySelector('small').textContent = hint;
       row.querySelector('output').textContent = party[key];
-      row.querySelectorAll('button').forEach((button,j) => {
+      row.querySelectorAll(':scope > button').forEach((button,j) => {
         const max = [16-party.children,16-party.adults,16,4][i];
         button.disabled = j ? party[key]>=max : party[key]<=Number(i===0);
         button.setAttribute('aria-label',(j?t('Sumar','Add'):t('Restar','Remove'))+' '+name);
