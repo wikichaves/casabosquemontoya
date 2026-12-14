@@ -35,3 +35,19 @@ test('Airbnb attribution includes cloned packages and degrades gracefully withou
   click(url);
   assert.deepEqual(events,['catalogo','resultado','paquete'].map(origen=>['event','Airbnb',{casa:3,origen}]));
 });
+
+test('only the first Airbnb result click converts each search',()=>{
+  const {window,click,events}=setup();
+  const url='https://airbnb.com/h/casabosquemontoya1';
+  window.trackMontoya('Resultado',{estado:'casas',origen:'manual'});
+  click(url);
+  click(url,'#matches');
+  click(url,'#matches');
+  window.trackMontoya('Resultado',{estado:'paquetes',origen:'compartida'});
+  click(url,'.package');
+  click(url,'.package');
+  assert.deepEqual(events.filter(e=>e[1]==='Busqueda a Airbnb'),[
+    ['event','Busqueda a Airbnb',{origen:'manual',tipo:'resultado'}],
+    ['event','Busqueda a Airbnb',{origen:'compartida',tipo:'paquete'}]
+  ]);
+});
