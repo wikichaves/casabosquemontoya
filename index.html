@@ -1087,6 +1087,7 @@
 
 <!-- Vercel Web Analytics (static site) -->
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/visitor-events.js"></script>
 <link rel="stylesheet" href="/availability.css">
 <script defer src="/availability.js"></script>
 </head>
@@ -1784,7 +1785,11 @@
     });
 
     let lastFocused = null;
+    const photoNames = tiles.map(tile => tile.querySelector('.cap')?.textContent.trim() || 'Foto');
+    let explored = false;
     const open = (idx) => {
+      explored = false;
+      window.trackMontoya?.('Galeria abierta', {foto: photoNames[idx]});
       lastFocused = document.activeElement;
       i = idx; paint();
       lb.removeAttribute('inert');
@@ -1801,8 +1806,14 @@
       if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
       lastFocused = null;
     };
-    const next = () => { i = (i + 1) % tiles.length; paint(); };
-    const prev = () => { i = (i - 1 + tiles.length) % tiles.length; paint(); };
+    const move = step => {
+      i = (i + step + tiles.length) % tiles.length;
+      paint();
+      if (!explored) window.trackMontoya?.('Galeria recorrida');
+      explored = true;
+    };
+    const next = () => move(1);
+    const prev = () => move(-1);
 
     // tiles are <figure>, so they need explicit button semantics to be reachable by keyboard
     tiles.forEach((t, idx) => {
@@ -2285,6 +2296,7 @@
         });
         const json = await res.json().catch(() => ({}));
         if (res.ok && json.ok) {
+          window.trackMontoya?.('Formulario', {estado:'enviado'});
           form.reset();
           statusEl.className = 'cf-status ok';
           statusEl.textContent = t('form.ok', '¡Gracias! Te escribimos pronto.');
@@ -2292,6 +2304,7 @@
           throw new Error('send failed');
         }
       } catch (err) {
+        window.trackMontoya?.('Formulario', {estado:'error'});
         statusEl.className = 'cf-status err';
         statusEl.textContent = t('form.err', 'No se pudo enviar. Probá de nuevo o escribinos por email.');
       } finally {

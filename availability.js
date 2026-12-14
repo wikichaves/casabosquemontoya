@@ -77,6 +77,11 @@ if (typeof document !== 'undefined') {
     form.querySelector('[type=reset]').hidden = clear;
   }
   let pending;
+  let source = 'manual';
+  function runSearch(origin) {
+    source = origin;
+    try { form.requestSubmit(); } finally { source = 'manual'; }
+  }
   function resetResults() {
     pending?.abort(); pending = null;
     results.removeAttribute('aria-busy');
@@ -166,7 +171,7 @@ if (typeof document !== 'undefined') {
   new MutationObserver(()=>{
     labels();
     if (pending || grid.style.display==='none') {
-      if (form.checkValidity()) form.requestSubmit();
+      if (form.checkValidity()) runSearch('idioma');
     }
   }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   form.oninput = () => {
@@ -185,6 +190,18 @@ if (typeof document !== 'undefined') {
     e.preventDefault();
     resetResults();
     updateUrl();
+    const origin = source;
+    const track = origin === 'idioma' ? undefined : window.trackMontoya;
+    const nights = (Date.parse(end.value)-Date.parse(start.value))/86400000;
+    const guests = party.adults + party.children;
+    track?.(origin === 'manual' ? 'Busqueda' : 'Busqueda compartida', {
+      fechas: start.value + ' / ' + end.value, grupo: guests
+    });
+    if (origin === 'manual') {
+      track?.('Estadia', {mes:start.value.slice(0,7), noches:nights});
+      track?.('Grupo', {huespedes:guests, composicion:
+        [party.children && 'niños',party.infants && 'bebés',party.pets && 'mascotas'].filter(Boolean).join(' + ') || 'adultos'});
+    }
     const controller = pending = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),20000);
     const dates = new URLSearchParams({checkIn:start.value,checkOut:end.value});
@@ -210,7 +227,8 @@ if (typeof document !== 'undefined') {
         t('Casas disponibles · Confirmá la reserva en Airbnb.','Available houses · Confirm your booking on Airbnb.')) :
         data.partial ? '' : t('No hay opciones para esta búsqueda. Probá otras fechas o ajustá el grupo.','No matches. Try other dates or adjust your group.');
       if (data.partial) message.textContent += t(' No pudimos verificar todos los calendarios.',' Some calendars could not be verified.');
-      if (party.adults < Math.max(party.pets,Math.ceil((party.adults+party.children)/4)))
+      const invalidGroup = party.adults < Math.max(party.pets,Math.ceil(guests/4));
+      if (invalidGroup)
         message.textContent=t('Se necesita al menos un adulto por casa.','At least one adult is needed per house.');
       const singles = document.createElement('div');
       singles.className='bosque-homes';
@@ -236,7 +254,12 @@ if (typeof document !== 'undefined') {
         }
       });
       if (!multi && options.length) results.append(singles);
+      const estado = invalidGroup ? 'faltan adultos' : data.partial ? 'parcial' :
+        multi ? 'paquetes' : options.length ? 'casas' : 'sin disponibilidad';
+      track?.('Resultado', {estado, origen:origin});
+      if (estado === 'sin disponibilidad') track?.('Sin disponibilidad', {mes:start.value.slice(0,7), grupo:guests});
     } catch {
+      if (pending===controller) track?.('Resultado', {estado:'error', origen:origin});
       if (pending===controller) message.textContent=t('No pudimos verificar la disponibilidad. Volvé a intentar o consultá Airbnb.','Unable to check availability. Try again or check Airbnb.');
     } finally {
       clearTimeout(timeout);
@@ -261,7 +284,7 @@ if (typeof document !== 'undefined') {
     labels();
     resetResults();
     form.querySelector('[type=reset]').hidden=false;
-    if (group && form.checkValidity()) form.requestSubmit();
+    if (group && form.checkValidity()) runSearch('compartida');
     else message.textContent=t('Revisá las fechas y los huéspedes del enlace.','Check the dates and guests in the link.');
     requestAnimationFrame(()=>form.scrollIntoView({block:'start',behavior:'instant'}));
   }
