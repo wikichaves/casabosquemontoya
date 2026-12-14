@@ -10,8 +10,8 @@
 <!-- hero is a CSS background, so the browser can't discover it early — preload it for LCP.
      type= lets browsers without WebP skip these and take the jpeg from the CSS fallback.
      media= must mirror the .hero .bg breakpoint, or a phone preloads the wide file too. -->
-<link rel="preload" as="image" href="/assets/pinos-1600.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/pinos-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-10.webp" type="image/webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/montoya-1-10-800.webp" type="image/webp" media="(max-width:900px)" fetchpriority="high">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Casa Bosque Montoya">
@@ -19,7 +19,7 @@
 <meta property="og:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
 <meta property="og:url" content="https://casabosquemontoya.com/">
 <meta property="og:locale" content="es_UY">
-<meta property="og:image" content="https://casabosquemontoya.com/assets/pinos-social.jpg">
+<meta property="og:image" content="https://casabosquemontoya.com/assets/conjunto-social.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -29,7 +29,7 @@
 <meta name="twitter:image:alt" content="Sendero entre las casas blancas y los pinos de Casa Bosque Montoya, La Barra, Uruguay.">
 <meta name="twitter:title" content="Casa Bosque Montoya | Alquiler de casas en La Barra">
 <meta name="twitter:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
-<meta name="twitter:image" content="https://casabosquemontoya.com/assets/pinos-social.jpg">
+<meta name="twitter:image" content="https://casabosquemontoya.com/assets/conjunto-social.jpg">
 
 <!-- Fonts are self-hosted (see assets/fonts/OFL.txt). Google's stylesheet was
      render-blocking and on a third origin, so the face definitions couldn't be
@@ -193,19 +193,19 @@
   }
   .hero .bg{
     position:absolute; inset:0;
-    background-image:url('assets/pinos.jpeg');
+    background-image:url('assets/conjunto.jpeg');
     /* second declaration wins where image-set() is supported; older engines keep the jpeg above */
-    background-image:image-set(url('assets/pinos-1600.webp') type('image/webp'),
-                               url('assets/pinos.jpeg') type('image/jpeg'));
+    background-image:image-set(url('assets/montoya-1-10.webp') type('image/webp'),
+                               url('assets/conjunto.jpeg') type('image/jpeg'));
     background-size:cover;
     background-position:center 45%;
-    filter:saturate(1.05) brightness(.88);
+    /* Preserve the gallery colors. The vignette adds contrast behind the text. */
     transform:scale(1.02);
   }
   .hero .vignette{
     position:absolute; inset:0;
     background:
-      linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 55%, rgba(20,40,30,.55) 100%);
+      linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 55%, rgba(30,26,20,.68) 100%);
   }
   .hero .frame{
     position:absolute; inset:24px;
@@ -799,9 +799,9 @@
     .hero-inner{padding: 0 24px 48px}
     .hero{height:auto; min-height:100vh; min-height:100svh}
     .hero .bg{
-      background-image:url('assets/pinos.jpeg');
-      background-image:image-set(url('assets/pinos-800.webp') type('image/webp'),
-                                 url('assets/pinos.jpeg') type('image/jpeg'));
+      background-image:url('assets/conjunto.jpeg');
+      background-image:image-set(url('assets/montoya-1-10-800.webp') type('image/webp'),
+                                 url('assets/conjunto.jpeg') type('image/jpeg'));
       background-position:52% center;
     }
     .hero-meta{margin-top:32px; gap:20px}
@@ -1005,7 +1005,7 @@
   "name": "Casa Bosque Montoya",
   "url": "https://casabosquemontoya.com/",
   "description": "Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.",
-  "image": "https://casabosquemontoya.com/assets/pinos-social.jpg",
+  "image": "https://casabosquemontoya.com/assets/conjunto-social.jpg",
   "email": "hola@casabosquemontoya.com",
   "telephone": "+59898246585",
   "address": {
