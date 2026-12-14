@@ -38,3 +38,25 @@
 .progress i{height:3px;flex:1;background:#ffffff75;box-shadow:0 0 3px #0003}
 .progress i.active{background:white}
 @media(prefers-reduced-motion:reduce){.house-photo img,.house-photo .slide{transition:none;transform:none!important}}
+
+.house-photo,.bosque-views img {background-color:var(--line)}
+#matches[aria-busy="true"]::before {
+  content:"";
+  display:block;
+  aspect-ratio:16/3;
+  margin-bottom:32px;
+  background:repeating-linear-gradient(to right,var(--line) 0 23.5%,transparent 23.5% 25.5%);
+}
+@media(max-width:1000px) {
+  #matches[aria-busy="true"]::before {
+    aspect-ratio:8/3;
+    background:linear-gradient(to right,var(--line) 49%,transparent 49% 51%,var(--line) 51%);
+  }
+}
+@media(max-width:560px) {
+  #matches[aria-busy="true"]::before {aspect-ratio:4/3;background:var(--line)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #matches[aria-busy="true"]::before {animation:calendar-loading 1s ease-in-out infinite alternate}
+}
+@keyframes calendar-loading {to {opacity:.45}}

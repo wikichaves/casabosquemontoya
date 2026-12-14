@@ -48,6 +48,7 @@ if (typeof document !== 'undefined') {
   let pending;
   function resetResults() {
     pending?.abort(); pending = null;
+    results.removeAttribute('aria-busy');
     form.querySelector('[type=submit]').disabled = false;
     grid.style.display = '';
     results.replaceChildren();
@@ -102,12 +103,14 @@ if (typeof document !== 'undefined') {
     const dates = new URLSearchParams({checkIn:start.value,checkOut:end.value});
     message.textContent=t('Consultando calendarios…','Checking calendars…');
     form.querySelector('[type=submit]').disabled=true;
+    results.setAttribute('aria-busy','true');
     grid.style.display='none';
     try {
       const response = await fetch('/api/disponibilidad?'+dates,{signal:controller.signal});
       if (!response.ok) throw Error();
       const data = await response.json();
-      if (pending!==controller || controller.signal.aborted) return;
+      if (pending!==controller) return;
+      if (controller.signal.aborted) throw Error();
       const houses = cards.flatMap(card => {
         const listing = card.dataset.listing;
         const found = data.available.find(h=>h.listing===listing);
@@ -151,6 +154,8 @@ if (typeof document !== 'undefined') {
     } finally {
       clearTimeout(timeout);
       if (pending===controller) {
+        pending=null;
+        results.removeAttribute('aria-busy');
         form.querySelector('[type=submit]').disabled=false;
         form.querySelector('[type=reset]').hidden=false;
       }
