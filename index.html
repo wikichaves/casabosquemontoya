@@ -176,8 +176,14 @@
   .topbar.on-light{ color: var(--ink); }
   .topbar > *{pointer-events:auto}
   .topbar a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-  .topbar-brand{font:700 24px/1 Georgia,serif;text-transform:none;letter-spacing:-.055em;gap:9px;white-space:nowrap}
-  .topbar-brand svg{width:52px;height:auto}
+  @font-face{
+    font-family:Recoleta;
+    src:url('/assets/identidad/Recoleta-Bold.ttf') format('truetype');
+    font-weight:700;
+    font-display:swap;
+  }
+  .topbar-brand{font:700 24px/1 Recoleta,Georgia,serif;text-transform:none;letter-spacing:-.025em;gap:9px;white-space:nowrap}
+  .topbar-brand svg{width:46px;height:auto}
   .topbar-links{display:flex;align-items:center;gap:24px}
   .topbar-links a:first-child:hover{text-decoration:underline;text-underline-offset:4px}
   .topbar .topbar-cta{background:#f1e8d6;color:var(--ink);padding:0 18px;border-radius:30px}
@@ -1123,9 +1129,10 @@
 
 <nav class="topbar">
   <a class="topbar-brand" href="#inicio" translate="no">
-    <svg viewBox="0 0 64 44" fill="currentColor" aria-hidden="true">
-      <path d="M1 14Q1 9 8 9Q10 4 18 5Q24 0 33 3Q39 1 44 5Q53 5 56 10Q57 13 47 12L32 13Q16 18 10 35L9 42H4Q5 29 15 20L7 15ZM12 15L17 18L23 14Z" fill-rule="evenodd"/>
-      <path d="M19 29V18L29 21V29H25V25H23V29ZM34 29V23L40 18L46 23V29H42V25H39V29ZM13 43V36L20 31L27 36V43H22V38H19V43ZM34 43V34L47 31V43H42V38H39V43Z"/>
+    <svg viewBox="0 0 72 64" fill="currentColor" aria-hidden="true">
+      <path d="M1 17Q2 11 10 10Q12 6 20 6Q27 0 36 4Q45 3 49 10Q48 13 34 13L20 16Q17 22 18 29L14 32L14 24L6 19L10 18L15 21L16 16Q3 20 1 17ZM49 18Q50 8 64 3Q63 9 55 14Q61 10 71 10Q69 16 55 18Q65 17 68 18Q64 23 54 22L54 22Z"/>
+      <path fill-rule="evenodd" d="M21 18L34 22V36H29V30H26V36H21ZM26 23V27H29V23ZM39 27L47 20L55 27V36H49V30H45V36H39ZM10 46L20 38L30 46V57H22V49H18V57H10ZM43 43L59 38V58H53V51H49V58H43ZM49 44V48H53V44Z"/>
+      <path d="M31 63C49 53 23 47 41 38C31 47 52 54 39 63ZM7 44Q5 40 4 37C-3 37 0 28 5 29C8 22 17 30 12 34Q7 35 9 41ZM61 42L62 36C55 35 56 27 62 28C68 22 76 33 68 35L64 36ZM1 48Q7 49 8 57Q2 56 1 48ZM61 57Q62 47 71 44Q69 54 61 57Z"/>
     </svg>
     casa bosque
   </a>
