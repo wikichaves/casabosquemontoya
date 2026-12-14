@@ -164,7 +164,7 @@
   .topbar{
     position:fixed; top:0; left:0; right:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
-    padding:18px 28px;
+    padding:48px 56px 18px;
     font-family:var(--mono);
     font-size:11px;
     letter-spacing:.08em;
@@ -190,15 +190,20 @@
   .topbar.on-light .topbar-cta{background:var(--ink);color:#f1e8d6}
   .topbar:not(.on-light){background:linear-gradient(rgba(9,28,30,.38),transparent);text-shadow:0 1px 4px #10252788}
   .topbar .topbar-cta{text-shadow:none}
-  #form,#disponibilidad{scroll-margin-top:90px}
+  #form,#disponibilidad{scroll-margin-top:112px}
   @media(max-width:600px){
-    .topbar.topbar{padding:8px 12px;font-size:10px;letter-spacing:0}
+    .topbar.topbar{padding:24px 24px 12px;font-size:10px;letter-spacing:0}
     .topbar-brand{font-size:18px;gap:5px}
     .topbar-brand svg{width:34px}
     .topbar-links{gap:12px}
     .topbar .topbar-cta{padding:0 10px}
   }
-  @media(max-width:359px){.topbar-brand svg{display:none}}
+  @media(max-width:374px){
+    .topbar-brand svg{display:none}
+    .topbar-links{gap:8px}
+    .topbar-brand{font-size:16px}
+    .topbar .topbar-cta{padding:0 8px}
+  }
 
   /* ——— hero ——— */
   .hero{
@@ -864,7 +869,8 @@
     .t9{grid-column:span 1; grid-row:span 4}
     footer{padding:56px 24px 32px}
     .foot-grid{grid-template-columns:1fr; gap:32px}
-    .topbar{padding:14px 20px; font-size:10px; letter-spacing:.04em}
+    .hero .frame{inset:12px}
+    .topbar{padding:24px 24px 12px; font-size:10px; letter-spacing:.04em}
     .scroll-hint{display:none}
   }
 
@@ -1779,7 +1785,7 @@
   const topbar = document.querySelector('.topbar');
   const darkSections = [document.querySelector('.hero'), document.querySelector('.location'), document.querySelector('footer')].filter(Boolean);
   const onScroll = () => {
-    const y = window.scrollY + 30; // check just under topbar
+    const y = window.scrollY + topbar.querySelector(".topbar-brand").getBoundingClientRect().bottom - 22;
     let overDark = false;
     darkSections.forEach(s => {
       const top = s.offsetTop;
