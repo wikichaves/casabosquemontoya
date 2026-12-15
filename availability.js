@@ -30,6 +30,16 @@ function packagesFor(houses, party) {
   return results;
 }
 
+function stayTotalCents(bookings) {
+  let total = 0;
+  for (const {totalUsdCents,petStayUsdCents,pets} of bookings) {
+    if (!Number.isSafeInteger(totalUsdCents) || totalUsdCents <= 0) return null;
+    if (pets && (!Number.isSafeInteger(petStayUsdCents) || petStayUsdCents < 0)) return null;
+    total += totalUsdCents + (pets ? petStayUsdCents : 0);
+  }
+  return total;
+}
+
 const defaults = {adults:1,children:0,infants:0,pets:0};
 const filters = ['checkIn','checkOut',...Object.keys(defaults)];
 
@@ -55,12 +65,20 @@ function readParty(params) {
   return party.adults && party.adults+party.children<=16 && party.infants<=16 && party.pets<=4 ? party : null;
 }
 
-if (typeof module !== 'undefined') module.exports = { packagesFor, searchUrl, readParty };
+if (typeof module !== 'undefined') module.exports = { stayTotalCents, packagesFor, searchUrl, readParty };
 if (typeof document !== 'undefined') {
   const form = document.querySelector('#disponibilidad');
   const grid = document.querySelector('.bosque-homes');
   const cards = [...grid.querySelectorAll('article')];
   const results = document.querySelector('#matches');
+  const submit = form.querySelector('[type=submit]');
+  const mobile = window.matchMedia('(max-width:660px)');
+  function positionSearch() {
+    if (mobile.matches) form.querySelector('.party').after(submit);
+    else form.querySelector('.stay-dates').append(submit);
+  }
+  positionSearch();
+  mobile.addEventListener('change',positionSearch);
   const message = document.querySelector('#search-message');
   const start = form.elements.checkIn, end = form.elements.checkOut;
   const today = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Montevideo'}).format(new Date());
@@ -230,6 +248,26 @@ if (typeof document !== 'undefined') {
       const invalidGroup = party.adults < Math.max(party.pets,Math.ceil(guests/4));
       if (invalidGroup)
         message.textContent=t('Se necesita al menos un adulto por casa.','At least one adult is needed per house.');
+      const hasPrices = houses.some(h => Object.hasOwn(h, "totalUsdCents"));
+      if (hasPrices && options.length) message.textContent += t(
+        ' Totales estimados en USD. Airbnb confirma el precio final.',
+        ' Estimated totals in USD. Airbnb confirms the final price.');
+      function stayPrice(bookings, packagePrice = false) {
+        const line = document.createElement('div');
+        line.className = 'stay-price';
+        const cents = stayTotalCents(bookings);
+        if (cents === null) {
+          line.textContent = t('Precio a consultar','Price on request');
+          return line;
+        }
+        const amount = document.createElement('strong');
+        amount.textContent = 'USD ' + (cents/100).toLocaleString(t('es-UY','en-US'), {
+          minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2
+        });
+        if (packagePrice) line.append(t('Total del paquete · ','Package total · '));
+        line.append(amount, t(' por '+nights+' noches',' for '+nights+' nights'));
+        return line;
+      }
       const singles = document.createElement('div');
       singles.className='bosque-homes';
       options.forEach((option,i)=>{
@@ -237,9 +275,13 @@ if (typeof document !== 'undefined') {
         if (multi) {
           const title=document.createElement('h4');
           title.textContent=t('Paquete ','Package ')+(i+1)+' · '+option.map(h=>h.card.querySelector('h3').textContent).join(' + ');
+          const heading=document.createElement('div');
+          heading.className='package-heading';
+          heading.append(title);
+          if (hasPrices) heading.append(stayPrice(option,true));
           row.className='bosque-homes package';
           row.style.setProperty('--count',option.length);
-          results.append(title,row);
+          results.append(heading,row);
         }
         for (const booking of option) {
           const card=booking.card.cloneNode(true);
@@ -250,6 +292,7 @@ if (typeof document !== 'undefined') {
           url.searchParams.set('check_out',end.value);
           for (const key of Object.keys(party)) url.searchParams.set(key,booking[key]);
           card.querySelectorAll('a').forEach(anchor => { anchor.href=url.href; });
+          if (hasPrices) card.querySelector('h3').after(stayPrice([booking]));
           row.append(card);
         }
       });
