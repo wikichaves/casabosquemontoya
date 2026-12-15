@@ -291,7 +291,7 @@ if (typeof document !== 'undefined') {
           url.searchParams.set('check_in',start.value);
           url.searchParams.set('check_out',end.value);
           for (const key of Object.keys(party)) url.searchParams.set(key,booking[key]);
-          card.querySelectorAll('a').forEach(anchor => { anchor.href=url.href; });
+          card.querySelectorAll('a').forEach(anchor => { anchor.href='/airbnb#'+url.pathname+url.search; });
           if (hasPrices) card.querySelector('h3').after(stayPrice([booking]));
           row.append(card);
         }

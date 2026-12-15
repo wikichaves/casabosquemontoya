@@ -26,8 +26,9 @@
     const link = event.target.closest('a[href]');
     if (!link) return;
     const {hostname, pathname, protocol} = link;
-    if (hostname === 'airbnb.com') {
-      const house = /^\/h\/casabosquemontoya([1-4])\/?$/.exec(pathname);
+    const viaSearch = link.origin === location.origin && pathname === '/airbnb';
+    if (hostname === 'airbnb.com' || viaSearch) {
+      const house = /^\/h\/casabosquemontoya([1-4])\/?$/.exec(viaSearch ? link.hash.slice(1).split('?')[0] : pathname);
       if (!house) return;
       const origin = link.closest('.package') ? 'paquete' : link.closest('#matches') ? 'resultado' : 'catalogo';
       track('Airbnb', {casa: Number(house[1]), origen: origin});

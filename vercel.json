@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "rewrites": [{"source":"/api/disponibilidad","destination":"https://tero.bot/api/bosque"}],
+  "rewrites": [{"source":"/airbnb","destination":"/airbnb.html"},
+    {"source":"/api/disponibilidad","destination":"https://tero.bot/api/bosque"}],
   "buildCommand": null,
   "outputDirectory": null,
   "installCommand": null,
