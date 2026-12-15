@@ -86,7 +86,10 @@ if (typeof document !== 'undefined') {
   start.min = today > '2026-12-26' ? today : '2026-12-26';
   end.max = plus(today,366);
   start.max = plus(end.max,-3);
-  const t = (es,en) => document.documentElement.lang === 'en' ? en : es;
+  const t = (es,en,pt) => {
+    const lang = document.documentElement.lang;
+    return lang === 'pt-BR' ? pt : lang === 'en' ? en : es;
+  };
   const party = {...defaults};
   function updateUrl(clear=false) {
     const values = clear ? null : {checkIn:start.value,checkOut:end.value,...party};
@@ -151,18 +154,18 @@ if (typeof document !== 'undefined') {
         else show();
       };
     }
-    button.setAttribute('aria-label',t('Información sobre ','Information about ')+name.toLowerCase());
+    button.setAttribute('aria-label',t('Información sobre ','Information about ', 'Informações sobre ')+name.toLowerCase());
     button.nextElementSibling.textContent=text;
   }
   function labels() {
     const copy = [
-      [t('Adultos','Adults'),t('13 años o más','Ages 13+')],
-      [t('Niños','Children'),t('De 2 a 12 años','Ages 2–12'),
-        t('Los niños pagan lo mismo que los adultos. Saber cuántos son nos ayuda a distribuir mejor las camas.','Children pay the same rate as adults. Knowing how many are coming helps us plan sleeping arrangements.')],
-      [t('Bebés','Infants'),t('Menores de 2 años','Under 2'),
-        t('Los bebés se alojan sin costo adicional.','Infants stay at no extra charge.')],
-      [t('Mascotas','Pets'),t('Una por casa','One per house'),
-        t('USD 10 por día por mascota. Máximo una mascota por casa.','USD 10 per pet per day. Maximum one pet per house.')]
+      [t('Adultos','Adults', 'Adultos'),t('13 años o más','Ages 13+', 'A partir de 13 anos')],
+      [t('Niños','Children', 'Crianças'),t('De 2 a 12 años','Ages 2–12', 'De 2 a 12 anos'),
+        t('Los niños pagan lo mismo que los adultos. Saber cuántos son nos ayuda a distribuir mejor las camas.','Children pay the same rate as adults. Knowing how many are coming helps us plan sleeping arrangements.', 'Crianças pagam o mesmo valor que adultos. Saber quantas vêm nos ajuda a organizar as camas.')],
+      [t('Bebés','Infants', 'Bebês'),t('Menores de 2 años','Under 2', 'Menores de 2 anos'),
+        t('Los bebés se alojan sin costo adicional.','Infants stay at no extra charge.', 'Bebês se hospedam sem custo adicional.')],
+      [t('Mascotas','Pets', 'Pets'),t('Una por casa','One per house', 'Um por casa'),
+        t('USD 10 por día por mascota. Máximo una mascota por casa.','USD 10 per pet per day. Maximum one pet per house.', 'USD 10 por dia por pet. Máximo de um pet por casa.')]
     ];
     form.querySelectorAll('.counter').forEach((row,i) => {
       const key = Object.keys(party)[i];
@@ -174,14 +177,14 @@ if (typeof document !== 'undefined') {
       row.querySelectorAll(':scope > button').forEach((button,j) => {
         const max = [16-party.children,16-party.adults,16,4][i];
         button.disabled = j ? party[key]>=max : party[key]<=Number(i===0);
-        button.setAttribute('aria-label',(j?t('Sumar','Add'):t('Restar','Remove'))+' '+name);
+        button.setAttribute('aria-label',(j?t('Sumar','Add', 'Adicionar'):t('Restar','Remove', 'Remover'))+' '+name);
         button.onclick = () => {party[key]+=j?1:-1; resetResults(); labels(); updateUrl();};
       });
     });
-    form.querySelector('[type=submit]').textContent=t('Buscar','Search');
-    form.querySelector('[type=reset]').textContent=t('Limpiar búsqueda','Clear search');
-    form.querySelector('h3').textContent=t('Buscar disponibilidad','Check availability');
-    form.querySelector('p').textContent=t('Mínimo 3 noches · Hasta 4 huéspedes por casa.','Minimum 3 nights · Up to 4 guests per house.');
+    form.querySelector('[type=submit]').textContent=t('Buscar','Search', 'Buscar');
+    form.querySelector('[type=reset]').textContent=t('Limpiar búsqueda','Clear search', 'Limpar busca');
+    form.querySelector('h3').textContent=t('Buscar disponibilidad','Check availability', 'Consultar disponibilidade');
+    form.querySelector('p').textContent=t('Mínimo 3 noches · Hasta 4 huéspedes por casa.','Minimum 3 nights · Up to 4 guests per house.', 'Mínimo de 3 noites · Até 4 hóspedes por casa.');
   }
   labels();
   form.hidden=false;
@@ -216,6 +219,8 @@ if (typeof document !== 'undefined') {
       fechas: start.value + ' / ' + end.value, grupo: guests
     });
     if (origin === 'manual') {
+      const needed = Math.max(party.pets, Math.ceil(guests / 4));
+      track?.('Casas requeridas', {casas:needed, varias:needed > 1 ? 'si' : 'no'});
       track?.('Estadia', {mes:start.value.slice(0,7), noches:nights});
       track?.('Grupo', {huespedes:guests, composicion:
         [party.children && 'niños',party.infants && 'bebés',party.pets && 'mascotas'].filter(Boolean).join(' + ') || 'adultos'});
@@ -223,7 +228,7 @@ if (typeof document !== 'undefined') {
     const controller = pending = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),20000);
     const dates = new URLSearchParams({checkIn:start.value,checkOut:end.value});
-    message.textContent=t('Consultando calendarios…','Checking calendars…');
+    message.textContent=t('Consultando calendarios…','Checking calendars…', 'Consultando calendários…');
     form.querySelector('[type=submit]').disabled=true;
     results.setAttribute('aria-busy','true');
     grid.style.display='none';
@@ -241,31 +246,31 @@ if (typeof document !== 'undefined') {
       const options = packagesFor(houses,party);
       const multi = options[0]?.length > 1;
       message.textContent = options.length ? (multi ?
-        t('Paquetes disponibles · Reservá cada casa por separado en Airbnb.','Available packages · Book each house separately on Airbnb.') :
-        t('Casas disponibles · Confirmá la reserva en Airbnb.','Available houses · Confirm your booking on Airbnb.')) :
-        data.partial ? '' : t('No hay opciones para esta búsqueda. Probá otras fechas o ajustá el grupo.','No matches. Try other dates or adjust your group.');
-      if (data.partial) message.textContent += t(' No pudimos verificar todos los calendarios.',' Some calendars could not be verified.');
+        t('Paquetes disponibles · Reservá cada casa por separado en Airbnb.','Available packages · Book each house separately on Airbnb.', 'Pacotes disponíveis · Reserve cada casa separadamente no Airbnb.') :
+        t('Casas disponibles · Confirmá la reserva en Airbnb.','Available houses · Confirm your booking on Airbnb.', 'Casas disponíveis · Confirme a reserva no Airbnb.')) :
+        data.partial ? '' : t('No hay opciones para esta búsqueda. Probá otras fechas o ajustá el grupo.','No matches. Try other dates or adjust your group.', 'Não há opções para essa busca. Tente outras datas ou ajuste o número de hóspedes.');
+      if (data.partial) message.textContent += t(' No pudimos verificar todos los calendarios.',' Some calendars could not be verified.', ' Não foi possível verificar todos os calendários.');
       const invalidGroup = party.adults < Math.max(party.pets,Math.ceil(guests/4));
       if (invalidGroup)
-        message.textContent=t('Se necesita al menos un adulto por casa.','At least one adult is needed per house.');
+        message.textContent=t('Se necesita al menos un adulto por casa.','At least one adult is needed per house.', 'É preciso ter pelo menos um adulto por casa.');
       const hasPrices = houses.some(h => Object.hasOwn(h, "totalUsdCents"));
       if (hasPrices && options.length) message.textContent += t(
         ' Totales estimados en USD. Airbnb confirma el precio final.',
-        ' Estimated totals in USD. Airbnb confirms the final price.');
+        ' Estimated totals in USD. Airbnb confirms the final price.', ' Totais estimados em USD. O Airbnb confirma o preço final.');
       function stayPrice(bookings, packagePrice = false) {
         const line = document.createElement('div');
         line.className = 'stay-price';
         const cents = stayTotalCents(bookings);
         if (cents === null) {
-          line.textContent = t('Precio a consultar','Price on request');
+          line.textContent = t('Precio a consultar','Price on request', 'Preço sob consulta');
           return line;
         }
         const amount = document.createElement('strong');
-        amount.textContent = 'USD ' + (cents/100).toLocaleString(t('es-UY','en-US'), {
+        amount.textContent = 'USD ' + (cents/100).toLocaleString(t('es-UY','en-US', 'pt-BR'), {
           minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2
         });
-        if (packagePrice) line.append(t('Total del paquete · ','Package total · '));
-        line.append(amount, t(' por '+nights+' noches',' for '+nights+' nights'));
+        if (packagePrice) line.append(t('Total del paquete · ','Package total · ', 'Total do pacote · '));
+        line.append(amount, t(' por '+nights+' noches',' for '+nights+' nights',' por '+nights+' noites'));
         return line;
       }
       const singles = document.createElement('div');
@@ -274,7 +279,7 @@ if (typeof document !== 'undefined') {
         const row = multi ? document.createElement('div') : singles;
         if (multi) {
           const title=document.createElement('h4');
-          title.textContent=t('Paquete ','Package ')+(i+1)+' · '+option.map(h=>h.card.querySelector('h3').textContent).join(' + ');
+          title.textContent=t('Paquete ','Package ', 'Pacote ')+(i+1)+' · '+option.map(h=>h.card.querySelector('h3').textContent).join(' + ');
           const heading=document.createElement('div');
           heading.className='package-heading';
           heading.append(title);
@@ -291,6 +296,7 @@ if (typeof document !== 'undefined') {
           url.searchParams.set('check_in',start.value);
           url.searchParams.set('check_out',end.value);
           for (const key of Object.keys(party)) url.searchParams.set(key,booking[key]);
+          url.searchParams.set('lang', document.documentElement.lang);
           card.querySelectorAll('a').forEach(anchor => { anchor.href='/airbnb#'+url.pathname+url.search; });
           if (hasPrices) card.querySelector('h3').after(stayPrice([booking]));
           row.append(card);
@@ -303,7 +309,7 @@ if (typeof document !== 'undefined') {
       if (estado === 'sin disponibilidad') track?.('Sin disponibilidad', {mes:start.value.slice(0,7), grupo:guests});
     } catch {
       if (pending===controller) track?.('Resultado', {estado:'error', origen:origin});
-      if (pending===controller) message.textContent=t('No pudimos verificar la disponibilidad. Volvé a intentar o consultá Airbnb.','Unable to check availability. Try again or check Airbnb.');
+      if (pending===controller) message.textContent=t('No pudimos verificar la disponibilidad. Volvé a intentar o consultá Airbnb.','Unable to check availability. Try again or check Airbnb.', 'Não foi possível verificar a disponibilidade. Tente novamente ou consulte o Airbnb.');
     } finally {
       clearTimeout(timeout);
       if (pending===controller) {
@@ -328,7 +334,7 @@ if (typeof document !== 'undefined') {
     resetResults();
     form.querySelector('[type=reset]').hidden=false;
     if (group && form.checkValidity()) runSearch('compartida');
-    else message.textContent=t('Revisá las fechas y los huéspedes del enlace.','Check the dates and guests in the link.');
+    else message.textContent=t('Revisá las fechas y los huéspedes del enlace.','Check the dates and guests in the link.', 'Confira as datas e o número de hóspedes do link.');
     requestAnimationFrame(()=>form.scrollIntoView({block:'start',behavior:'instant'}));
   }
 }

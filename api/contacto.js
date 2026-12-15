@@ -51,6 +51,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ ok: false, error: 'Config faltante' });
     }
     const resend = new Resend(apiKey);
+    const pt = locale === 'pt';
     const english = locale === 'en';
     const motivoLabel =
       motivo === 'alquiler' ? 'Alquiler verano'
@@ -81,9 +82,9 @@ export default async function handler(req, res) {
 
     const confirmacionHtml = `
       <div style="font-family:system-ui,-apple-system,Arial,sans-serif;color:#1f4a57;line-height:1.6;max-width:560px">
-        <h2 style="margin:0 0 16px">${english ? 'Thank you' : '¡Gracias'}, ${escapeHtml(nombreLimpio)}!</h2>
-        <p>${english ? 'We received your message.' : 'Recibimos tu mensaje.'}</p>
-        <p><strong>${english ? 'We’ll be in touch soon.' : 'Te escribimos pronto.'}</strong></p>
+        <h2 style="margin:0 0 16px">${pt ? 'Obrigado' : english ? 'Thank you' : '¡Gracias'}, ${escapeHtml(nombreLimpio)}!</h2>
+        <p>${pt ? 'Recebemos sua mensagem.' : english ? 'We received your message.' : 'Recibimos tu mensaje.'}</p>
+        <p><strong>${pt ? 'Em breve entraremos em contato.' : english ? 'We’ll be in touch soon.' : 'Te escribimos pronto.'}</strong></p>
         <p style="margin-top:28px">Casa Bosque Montoya</p>
       </div>`;
 
@@ -99,7 +100,7 @@ export default async function handler(req, res) {
         from: FROM,
         to: [emailLimpio],
         replyTo: DESTINO,
-        subject: english ? 'Thank you! We’ll be in touch soon' : '¡Gracias! Te escribimos pronto',
+        subject: pt ? 'Obrigado! Em breve entraremos em contato' : english ? 'Thank you! We’ll be in touch soon' : '¡Gracias! Te escribimos pronto',
         html: confirmacionHtml,
       },
     ]);

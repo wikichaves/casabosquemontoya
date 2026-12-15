@@ -988,7 +988,7 @@
   .lang-selector__menu{
     position:absolute;
     right:0; bottom:calc(100% + 8px);
-    min-width:148px;
+    min-width:216px;
     background:rgba(20,40,48,.96);
     border:1px solid rgba(241,232,214,.18);
     border-radius:10px;
@@ -1714,7 +1714,7 @@
       </div>
       <div class="foot-col">
         <span class="label" data-i18n="footer.locLabel">Ubicación</span>
-        <span style="font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6" translate="no">La Barra, Uruguay</span>
+        <span style="font-family:var(--serif);font-size:22px;line-height:1.2;color:#f1e8d6" translate="no" data-i18n="footer.place">La Barra, Uruguay</span>
       </div>
     </div>
 
@@ -1739,6 +1739,10 @@
           <button type="button" class="lang-selector__item" role="option" data-locale="en" aria-selected="false">
             <span class="lang-selector__item-code">EN</span>
             <span>English</span>
+          </button>
+          <button type="button" class="lang-selector__item" lang="pt-BR" role="option" data-locale="pt" aria-selected="false">
+            <span class="lang-selector__item-code">PT</span>
+            <span>Português (Brasil)</span>
           </button>
         </div>
       </div>
@@ -1919,11 +1923,12 @@
   // static no-JS fallback (HTML default).
   (() => {
     const STORAGE_KEY = 'cbm-lang';
-    const LOCALES = ['es', 'en'];
+    const LOCALES = ['es', 'en', 'pt'];
     const DEFAULT = 'es';
 
     const T = {
       es: {
+        'footer.place': 'La Barra, Uruguay',
         'language.label': 'Idioma',
         'meta.title': 'Casa Bosque Montoya | Alquiler de casas en La Barra',
         'meta.description': 'Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.',
@@ -2078,6 +2083,7 @@
         'lightbox.next': 'Siguiente',
       },
       en: {
+        'footer.place': 'La Barra, Uruguay',
         'language.label': 'Language',
         'meta.title': 'Casa Bosque Montoya | Holiday homes in La Barra',
         'meta.description': 'Four homes for up to 4 guests each in Montoya, La Barra, around 500 m from the beach. Summer, winter and annual rentals. Opening December 26, 2026.',
@@ -2231,9 +2237,164 @@
         'lightbox.prev': 'Previous',
         'lightbox.next': 'Next',
       },
+      pt: {
+        "language.label": "Idioma",
+        "meta.title": "Casa Bosque Montoya | Casas para alugar em La Barra",
+        "meta.description": "Quatro casas para até 4 pessoas cada em Montoya, La Barra, a cerca de 500 m do mar. Aluguel de verão, de inverno e anual. Abertura em 26 de dezembro de 2026.",
+        "topbar.contact": "Contato",
+        "topbar.cta": "Disponibilidade",
+        "hero.bgAlt": "Caminho entre as casas e o jardim",
+        "hero.title": "Entre pinheiros<br>e <em>o mar</em>.",
+        "hero.location": "Localização",
+        "hero.project": "Projeto",
+        "hero.projectValue": "4 casas de temporada",
+        "hero.opening": "Abertura",
+        "hero.openingValue": "26 de dezembro",
+        "hero.status": "Etapa",
+        "hero.statusValue": "Ajustes finais e paisagismo",
+        "intro.sectionLabel": "O projeto — 01",
+        "intro.title": "Um lugar<br>para ficar<br><em>à vontade</em>.",
+        "intro.lead": "Um projeto em escala humana no coração de <span translate=\"no\">Montoya</span>. Quatro casas independentes em meio à mata nativa, em harmonia com a paisagem e o sossego do lugar.",
+        "intro.body": "Um lugar para curtir em família, esquecer o barulho, andar descalço na areia e ouvir o vento nos pinheiros. Um refúgio pertinho do mar. Daqueles que dão vontade de voltar.",
+        "intro.specUnits": "Unidades",
+        "intro.specSea": "Até o mar",
+        "intro.specOpening": "Abertura",
+        "intro.specOpeningValue": "26 de dezembro",
+        "gallery.photo1": "O conjunto",
+        "gallery.photo2": "Árvores nativas",
+        "gallery.photo3": "Sala com acesso ao deque",
+        "gallery.photo4": "Banheiro com luz natural",
+        "gallery.photo5": "Cozinha e sala de jantar",
+        "gallery.photo6": "Quarto de casal",
+        "gallery.photo7": "Brinquedos de madeira",
+        "gallery.photo8": "Vista para o mar entre os pinheiros",
+        "gallery.photo9": "Caminhos do jardim",
+        "gallery.photo10": "Quarto com duas camas",
+        "gallery.photo11": "Quarto com janela ampla",
+        "gallery.sectionLabel": "Projeto — 02",
+        "gallery.title": "As casas e o <em style=\"font-style:italic;color:var(--terra)\">jardim</em>.",
+        "gallery.noteArch": "Arquitetura",
+        "gallery.photo12": "Chuveiro com luz natural",
+        "gallery.notePhoto": "Fotografia",
+        "houses.sectionLabel": "As casas — 03",
+        "houses.amenities": "Lavanderia · Recepção · Brinquedos ao ar livre",
+        "houses.planTitle": "O conjunto, em frente à Reserva Montoya",
+        "houses.planDesc": "A Reserva Montoya fica do outro lado da Calle Mouriel. Acima, a Casa 1 à esquerda e a Casa 3 à direita. Abaixo, a Casa 2 à esquerda e a Casa 4 à direita. Caminhos ligam as casas.",
+        "houses.planNote": "Planta ilustrativa · Sem escala. Em frente à Reserva Montoya.",
+        "houses.title": "Quatro casas.<br>Um só <em>bosque</em>.",
+        "houses.intro": "Cada casa recebe até quatro pessoas. As quatro compartilham um jardim com caminhos e brinquedos de madeira entre as árvores.",
+        "houses.planFloors1": "Térrea",
+        "houses.planFloors2": "2 andares",
+        "houses.house1": "Casa 1",
+        "houses.airbnb": "Ver no Airbnb",
+        "houses.note1": "Duas suítes no térreo. No andar de cima, a sala e a cozinha se abrem para um terraço entre os pinheiros.",
+        "houses.note2": "Casa térrea com sala e cozinha abertas para o deque. Uma suíte em cada extremidade e um lavabo.",
+        "houses.note3": "Um deque entre as árvores liga o jardim à sala. Tudo no mesmo andar, com duas suítes e um lavabo.",
+        "houses.note4": "Duas suítes no térreo. Do terraço da sala, no andar de cima, dá para ver o mar entre as árvores.",
+        "houses.house2": "Casa 2",
+        "houses.house3": "Casa 3",
+        "houses.house4": "Casa 4",
+        "values.sectionLabel": "Princípios — 04",
+        "values.v1Title": "Em escala <em>humana</em>.",
+        "values.v1Body": "Cada casa tem seu próprio espaço ao ar livre. As casas 1 e 4 têm terraço no andar de cima e as casas 2 e 3, deque no nível do jardim.",
+        "values.v2Title": "Mata <em>nativa</em>.",
+        "values.v2Body": "O projeto acompanha o terreno. Os pinheiros ficam onde estão e as casas se acomodam ao redor deles.",
+        "values.v3Title": "Perto <em>do mar</em>.",
+        "values.v3Body": "A poucas quadras da praia de Montoya, uma das mais tranquilas e bonitas de La Barra.",
+        "values.v4Title": "Hospitalidade <em>sem complicação</em>.",
+        "values.v4Body": "Sem filas na recepção nem aplicativos para baixar. Uma mensagem basta para resolver tudo durante a estadia.",
+        "location.sectionLabel": "Localização — 05",
+        "location.body": "Um bairro tranquilo no litoral leste do Uruguai, entre pinheiros e dunas. A minutos do centro de La Barra, de Manantiales e de José Ignacio, com o sossego de uma cidade pequena.",
+        "location.dept": "Departamento",
+        "location.distSea": "Distância até o mar",
+        "location.distSeaValue": "~500 metros",
+        "location.barraCenter": "centro",
+        "location.barraCenterValue": "10 min de carro",
+        "location.airport": "Aeroporto",
+        "location.mapsLink": "Ver no Google Maps",
+        "location.mapOcean": "OCEANO ATLÂNTICO",
+        "hosts.sectionLabel": "Anfitriões — 06",
+        "hosts.title": "Quem recebe você",
+        "hosts.body1": "Somos <a translate=\"no\" href=\"https://agustinaperretta.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Agus</a> e <a translate=\"no\" href=\"https://wikichaves.com/\" target=\"_blank\" rel=\"noopener noreferrer\">Wiki</a>. Depois de uma década na Califórnia e de anos viajando pelo mundo e percorrendo a Ásia e a Europa entre o surfe, a ioga e novas culturas, escolhemos morar em La Barra com nosso filho de cinco anos.",
+        "hosts.body2": "Depois de tantos anos nos hospedando em diferentes cantos do mundo e recebendo viajantes em nossas casas, ser anfitriões virou parte da nossa vida. Foi dessa experiência que nasceu a Casa Bosque Montoya. Queremos compartilhar o que amamos aqui, cuidar de cada detalhe e fazer você se sentir em casa entre o bosque e a praia.",
+        "hosts.photoAlt": "Uma mão segura fotos 3x4 de Wiki e Agus diante de um mapa",
+        "hosts.story": "Nossa viagem no La Nación",
+        "hosts.storyLabel": "Nossa viagem no La Nación (abre em outra aba)",
+        "hosts.photoCredit": "Foto:",
+        "contact.sectionLabel": "Contato — 07",
+        "contact.title": "Deixe sua<br>mensagem.<br><em>A gente responde.</em>",
+        "contact.opening": "Abertura em 26 de dezembro",
+        "contact.emailSub": "Respondemos em 24 a 48 horas",
+        "contact.emailCta": "→ Escrever",
+        "contact.waSub": "Mensagens, dúvidas e reservas",
+        "contact.waCta": "→ Conversar",
+        "contact.igSub": "Acompanhe o andamento da obra",
+        "contact.igCta": "→ Seguir",
+        "form.intro": "As reservas já estão abertas. Consulte a disponibilidade e os valores para sua estadia na Casa Bosque.",
+        "form.name": "Nome",
+        "form.email": "E-mail",
+        "form.reason": "Assunto",
+        "form.reasonInfo": "Conhecer melhor o projeto",
+        "form.reasonRent": "Aluguel de verão",
+        "form.reasonWinter": "Aluguel de inverno",
+        "form.reasonAnnual": "Aluguel anual",
+        "form.message": "Mensagem",
+        "form.optional": "(opcional)",
+        "form.submit": "Enviar",
+        "form.sending": "Enviando…",
+        "form.ok": "Obrigado! Em breve entraremos em contato.",
+        "form.err": "Não foi possível enviar. Tente novamente ou fale com a gente por e-mail.",
+        "footer.buildLabel": "Construção",
+        "footer.archLabel": "Arquitetura e direção",
+        "footer.locLabel": "Localização",
+        "lightbox.label": "Galeria ampliada",
+        "lightbox.close": "Fechar",
+        "lightbox.prev": "Anterior",
+        "lightbox.next": "Próxima",
+        "intro.specCapacity": "Capacidade",
+        "intro.specCapacityValue": "Até 4 pessoas",
+        "intro.specCapacityDetail": "Por casa · Até 16 pessoas no total, distribuídas em 4 casas",
+        "layouts.twoHomes": "Casas 1 e 4",
+        "layouts.twoTitle": "A vida em dois andares.",
+        "layouts.twoCopy": "Duas suítes no térreo. No andar de cima, a sala e a cozinha dividem um espaço integrado.",
+        "layouts.oneHomes": "Casas 2 e 3",
+        "layouts.oneTitle": "Tudo no térreo.",
+        "layouts.oneCopy": "Uma suíte em cada extremidade. No centro, um lavabo e uma cozinha com bancada integrada à sala.",
+        "layouts.groundLabel": "Térreo",
+        "layouts.upperLabel": "Andar superior",
+        "layouts.balcony": "Terraço",
+        "layouts.singleLabel": "Pavimento único",
+        "layouts.ground": "Térreo com duas suítes e escada.",
+        "layouts.groundDesc": "Cada banheiro fica dentro do próprio quarto. O da esquerda abre para a direita e o da direita, para a esquerda, sempre para dentro do quarto.",
+        "layouts.upper": "Andar superior com sala, cozinha e terraço dentro do perímetro da casa.",
+        "layouts.upperDesc": "A cozinha e a bancada ficam à esquerda e a sala à direita. O terraço ocupa a parte inferior da planta.",
+        "layouts.single": "Casa térrea com suítes nas extremidades e entradas pela direita. Cozinha e sala no centro.",
+        "layouts.singleDesc": "Os quartos ficam em extremos opostos, com acesso pela direita a partir da área social. Os banheiros ficam à esquerda, com acesso exclusivo pelo respectivo quarto. Na suíte de cima, a porta do banheiro fica junto à parede superior. Abaixo desse banheiro há um lavabo com acesso pela cozinha. Na área comum, a cozinha com ilha fica acima e a sala abaixo.",
+        "layouts.bath": "Banheiro",
+        "layouts.bedroom": "Quarto",
+        "layouts.living": "Sala",
+        "layouts.kitchen": "Cozinha",
+        "layouts.toilet": "Lavabo",
+        "layouts.note": "Plantas ilustrativas · Sem escala. As casas do mesmo tipo podem ter plantas espelhadas.",
+        "houses.storage": "Lavanderia",
+        "houses.reception": "Recepção",
+        "houses.playArea": "Playground",
+        "houses.widePlanDesc": "Reserva Montoya em frente ao terreno, do outro lado da Calle Mouriel. Recepção na entrada e playground à esquerda. À direita, casas 1 e 3 acima e casas 2 e 4 abaixo.",
+        "form.source": "Como você nos conheceu? (opcional)",
+        "form.sourceEmpty": "Selecione uma opção",
+        "form.sourceInstagram": "Instagram",
+        "form.sourceGoogle": "Google",
+        "form.sourceRecommendation": "Indicação",
+        "form.sourcePassing": "Passei pelo local",
+        "form.sourceAgency": "Imobiliária",
+        "form.sourceOther": "Outro",
+        "footer.place": "La Barra, Uruguai"
+      },
     };
 
     const pickInitial = () => {
+      const requested = new URLSearchParams(location.search).get('lang')?.toLowerCase().split('-')[0];
+      if (LOCALES.includes(requested)) return requested;
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved && LOCALES.includes(saved)) return saved;
@@ -2262,7 +2423,7 @@
           if (attr && k && dict[k] !== undefined) el.setAttribute(attr, dict[k]);
         });
       });
-      document.documentElement.setAttribute('lang', loc);
+      document.documentElement.setAttribute('lang', loc === 'pt' ? 'pt-BR' : loc);
       window.__cbmLocale = loc;
       window.__cbmDict = dict;
 
@@ -2313,7 +2474,13 @@
           if (loc === current) return;
           current = loc;
           try { localStorage.setItem(STORAGE_KEY, loc); } catch (_) {}
+          const url = new URL(location.href);
+          if (url.searchParams.has('lang')) {
+            url.searchParams.set('lang', loc);
+            history.replaceState(history.state, '', url);
+          }
           apply(loc);
+          window.trackMontoya?.('Idioma', {idioma:loc});
         });
       });
       document.addEventListener('click', (e) => {
@@ -2347,7 +2514,7 @@
       btn.disabled = true;
 
       const data = Object.fromEntries(new FormData(form).entries());
-      data.locale = document.documentElement.lang === 'en' ? 'en' : 'es';
+      data.locale = window.__cbmLocale || 'es';
 
       try {
         const res = await fetch('/api/contacto', {
