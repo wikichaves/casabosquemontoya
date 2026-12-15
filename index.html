@@ -536,10 +536,10 @@
   .hosts-body a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
   .hosts-body a:hover,.hosts-body a:focus-visible{text-decoration-color:currentColor}
   .hosts-photo{margin:0}
-  .hosts-photo a{display:block}
+  .hosts-photo > a{display:block}
   .hosts-photo a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .hosts-photo img{display:block; width:100%; height:auto; aspect-ratio:1125/2000; background:var(--sand-deep)}
-  .hosts-photo figcaption{font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); opacity:.75; margin-top:12px}
+  .hosts-photo figcaption{white-space:nowrap; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft); opacity:.75; margin-top:12px}
   @media(max-width:900px){.hosts-grid{grid-template-columns:1fr; gap:40px}.hosts-photo{max-width:240px}}
 
   /* ——— location ——— */
@@ -1259,7 +1259,7 @@
 
     <div class="gallery-note">
       <div><span data-i18n="gallery.noteArch">Arquitectura</span>: <a href="https://francobeverati.com/" target="_blank" rel="noopener noreferrer" translate="no">Franco Beverati</a></div>
-      <span data-i18n="gallery.noteCount">12 imágenes seleccionadas · 2026</span>
+      <span><span data-i18n="gallery.notePhoto">Fotografía</span>: <a href="https://agustinaperretta.com/" target="_blank" rel="noopener noreferrer" translate="no">Agustina Perretta</a></span>
     </div>
   </div>
 </section>
@@ -1957,7 +1957,7 @@
         'gallery.title': 'Las casas y el <em style="font-style:italic;color:var(--terra)">jardín</em>.',
         'gallery.noteArch': 'Arquitectura',
         'gallery.photo12': 'Ducha con luz natural',
-        'gallery.noteCount': '12 imágenes seleccionadas · 2026',
+        'gallery.notePhoto': 'Fotografía',
         "layouts.twoHomes": "Casas 1 y 4",
         "layouts.twoTitle": "La vida en dos plantas.",
         "layouts.twoCopy": "Dos dormitorios con baño en suite en planta baja. Arriba, el living y la cocina comparten un espacio integrado.",
@@ -2111,7 +2111,7 @@
         'gallery.title': 'The houses and <em style="font-style:italic;color:var(--terra)">garden</em>.',
         'gallery.noteArch': 'Architecture',
         'gallery.photo12': 'Sunlit shower',
-        'gallery.noteCount': '12 selected images · 2026',
+        'gallery.notePhoto': 'Photography',
         "layouts.twoHomes": "Houses 1 & 4",
         "layouts.twoTitle": "Life on two floors.",
         "layouts.twoCopy": "Two bedrooms, each with an en suite bathroom, on the ground floor. Upstairs, the living room and kitchen share an open space.",
