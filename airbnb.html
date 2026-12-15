@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -9,6 +10,7 @@
 body{display:grid;place-content:center;min-height:100svh;margin:0;background:#faf6eb;color:#204b56;text-align:center;font:18px system-ui}
 h1{font: bold 36px Georgia;margin:0}a{color:inherit;text-underline-offset:5px}
 </style>
+</head>
 <main>
 <h1>casa bosque</h1>
 <p><a href="/#disponibilidad">Buscar disponibilidad</a></p>
@@ -32,7 +34,20 @@ h1{font: bold 36px Georgia;margin:0}a{color:inherit;text-underline-offset:5px}
   history.replaceState(null,'','/airbnb');
   link.href = target.href;
   link.textContent = english ? 'Continue to Airbnb ↗' : 'Continuar a Airbnb ↗';
-  location.replace(target.href);
+  let sent = false;
+  function redirect() {
+    if (sent) return;
+    sent = true;
+    location.replace(target.href);
+  }
+  setTimeout(redirect, 1200);
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+  window.dataLayer.push({event:'airbnb_click', house:match[1].slice(-1),
+    eventCallback:redirect, eventTimeout:1000});
+  const tag = document.createElement('script');
+  tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TV9SBRTS';
+  document.head.appendChild(tag);
 })();
 </script>
 </html>
