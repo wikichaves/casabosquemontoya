@@ -485,11 +485,8 @@
     border-top:1px solid var(--line-soft);
     padding-top:18px;
   }
-  .gallery-note a{
-    display:flex; flex-direction:column; justify-content:center; gap:6px;
-    min-height:48px; color:inherit; text-decoration:none;
-  }
-  .gallery-note a span:last-child{
+  .gallery-note > div{white-space:nowrap}
+  .gallery-note a, figcaption a[translate="no"]{
     color:var(--ink); text-decoration:underline; text-underline-offset:4px;
   }
   @media(max-width:900px){
@@ -1261,14 +1258,7 @@
     </div>
 
     <div class="gallery-note">
-      <a href="https://francobeverati.com/" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="gallery.noteArch">Arquitectura</span>
-        <span translate="no">Franco Beverati</span>
-      </a>
-      <a href="https://www.instagram.com/mot.constructora/" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="footer.buildLabel">Construcción</span>
-        <span translate="no">Mot Constructora</span>
-      </a>
+      <div><span data-i18n="gallery.noteArch">Arquitectura</span>: <a href="https://francobeverati.com/" target="_blank" rel="noopener noreferrer" translate="no">Franco Beverati</a></div>
       <span data-i18n="gallery.noteCount">12 imágenes seleccionadas · 2026</span>
     </div>
   </div>
@@ -1612,7 +1602,7 @@
            data-i18n-attr="title:hosts.story|aria-label:hosts.storyLabel">
           <picture><source type="image/webp" sizes="(max-width:900px) 240px, 300px" srcset="assets/hosts-map-450.webp 450w, assets/hosts-map.webp 720w"><img loading="lazy" decoding="async" src="assets/hosts-map.jpeg" data-i18n-attr="alt:hosts.photoAlt" alt="Fotos carnet de Wiki y Agus sostenidas en una mano frente a un mapa" width="720" height="1280"></picture>
         </a>
-        <figcaption data-i18n="hosts.photoCredit">Foto: Agustina Perretta</figcaption>
+        <figcaption><span data-i18n="hosts.photoCredit">Foto:</span> <a href="https://agustinaperretta.com/" target="_blank" rel="noopener noreferrer" translate="no">Agustina Perretta</a></figcaption>
       </figure>
     </div>
   </div>
@@ -2040,7 +2030,7 @@
         'hosts.photoAlt': 'Fotos carnet de Wiki y Agus sostenidas en una mano frente a un mapa',
         'hosts.story': 'Nuestro viaje en La Nación',
         'hosts.storyLabel': 'Nuestro viaje en La Nación (se abre en otra pestaña)',
-        'hosts.photoCredit': 'Foto: Agustina Perretta',
+        'hosts.photoCredit': 'Foto:',
         'contact.sectionLabel': 'Contacto — 07',
         'contact.title': 'Dejá tu<br>mensaje, te<br><em>escribimos.</em>',
         'contact.opening': 'Apertura 26 de Diciembre',
@@ -2194,7 +2184,7 @@
         'hosts.photoAlt': 'Passport photos of Wiki and Agus held in a hand in front of a map',
         'hosts.story': 'Our trip in La Nación',
         'hosts.storyLabel': 'Our trip in La Nación (opens in a new tab)',
-        'hosts.photoCredit': 'Photo: Agustina Perretta',
+        'hosts.photoCredit': 'Photo:',
         'contact.sectionLabel': 'Contact — 07',
         'contact.title': "Drop us a<br>message, we'll<br><em>write back.</em>",
         'contact.opening': 'Opening December 26',
