@@ -1722,7 +1722,7 @@
     </div>
 
     <div class="foot-bottom">
-      <span>© 2026 <span translate="no">Casa Bosque Montoya</span></span>
+      <span>© <span translate="no" id="copyright-year">2026</span> <span translate="no">Casa Bosque Montoya</span></span>
 
       <div class="lang-selector" id="langSelector">
         <button type="button" class="lang-selector__trigger" aria-haspopup="listbox" aria-expanded="false" data-i18n-attr="aria-label:language.label" aria-label="Idioma">
@@ -1748,6 +1748,26 @@
     </div>
   </div>
 </footer>
+<script>
+(() => {
+  const year = document.getElementById('copyright-year');
+  const formatter = new Intl.DateTimeFormat('en', {
+    year: 'numeric', timeZone: 'America/Montevideo'
+  });
+  let timer;
+  function refreshYear() {
+    clearTimeout(timer);
+    const now = Date.now();
+    year.textContent = formatter.format(now);
+    // Recheck at each full hour, including midnight in Uruguay.
+    const hour = 3600000;
+    timer = setTimeout(refreshYear, hour - now % hour);
+  }
+  refreshYear();
+  window.addEventListener('pageshow', refreshYear);
+  document.addEventListener('visibilitychange', refreshYear);
+})();
+</script>
 
 <!-- Lightbox (must precede the inline script that wires it up) -->
 <div class="lightbox" inert id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" data-i18n-attr="aria-label:lightbox.label" aria-label="Galería ampliada">
