@@ -103,12 +103,25 @@ if (typeof document !== 'undefined') {
     source = origin;
     try { form.requestSubmit(); } finally { source = 'manual'; }
   }
+  const layouts = document.querySelector('#distribuciones');
+  function showLayouts(visibleCards) {
+    layouts.hidden = visibleCards.size === 0;
+    for (const layout of layouts.querySelectorAll('.home-layout')) {
+      const matching = [...visibleCards].filter(card => card.dataset.layout === layout.dataset.layout);
+      layout.hidden = matching.length === 0;
+      const [pair, single] = layout.querySelectorAll('.layout-homes span');
+      pair.hidden = matching.length === 1;
+      single.hidden = !pair.hidden;
+      single.textContent = pair.hidden ? matching[0].querySelector('h3').textContent : '';
+    }
+  }
   function resetResults() {
     pending?.abort(); pending = null;
     results.removeAttribute('aria-busy');
     form.querySelector('[type=submit]').disabled = false;
     grid.style.display = '';
     results.replaceChildren();
+    showLayouts(new Set(cards));
     message.textContent = '';
     form.querySelector('[type=reset]').hidden = true;
     end.min = plus(start.value || start.min,3);
@@ -232,6 +245,7 @@ if (typeof document !== 'undefined') {
     form.querySelector('[type=submit]').disabled=true;
     results.setAttribute('aria-busy','true');
     grid.style.display='none';
+    layouts.hidden = true;
     try {
       const response = await fetch('/api/disponibilidad?'+dates,{signal:controller.signal});
       if (!response.ok) throw Error();
@@ -303,6 +317,7 @@ if (typeof document !== 'undefined') {
         }
       });
       if (!multi && options.length) results.append(singles);
+      showLayouts(new Set(options.flat().map(booking => booking.card)));
       const estado = invalidGroup ? 'faltan adultos' : data.partial ? 'parcial' :
         multi ? 'paquetes' : options.length ? 'casas' : 'sin disponibilidad';
       track?.('Resultado', {estado, origen:origin});
