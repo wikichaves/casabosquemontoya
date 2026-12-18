@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i18n="meta.title">Casa Bosque Montoya | Alquiler de casas en La Barra</title>
-<meta name="description" data-i18n-attr="content:meta.description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
+<meta name="description" data-i18n-attr="content:meta.description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual.">
 <link rel="canonical" href="https://casabosquemontoya.com/">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/identidad/icon-16.png?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/identidad/icon-32.png?v=3">
@@ -28,7 +28,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Casa Bosque Montoya">
 <meta property="og:title" content="Casa Bosque Montoya | Alquiler de casas en La Barra">
-<meta property="og:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
+<meta property="og:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual.">
 <meta property="og:url" content="https://casabosquemontoya.com/">
 <meta property="og:locale" content="es_UY">
 <meta property="og:image" content="https://casabosquemontoya.com/assets/conjunto-social.jpg">
@@ -40,7 +40,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image:alt" content="Sendero entre las casas blancas y los pinos de Casa Bosque Montoya, La Barra, Uruguay.">
 <meta name="twitter:title" content="Casa Bosque Montoya | Alquiler de casas en La Barra">
-<meta name="twitter:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.">
+<meta name="twitter:description" content="Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual.">
 <meta name="twitter:image" content="https://casabosquemontoya.com/assets/conjunto-social.jpg">
 
 <!-- Fonts are self-hosted (see assets/fonts/OFL.txt). Google's stylesheet was
@@ -196,7 +196,7 @@
   .topbar.on-light .topbar-cta{background:var(--ink);color:#f1e8d6}
   .topbar:not(.on-light){background:linear-gradient(rgba(9,28,30,.38),transparent);text-shadow:0 1px 4px #10252788}
   .topbar .topbar-cta{text-shadow:none}
-  #form,#disponibilidad{scroll-margin-top:112px}
+  #contacto,#disponibilidad{scroll-margin-top:112px}
   @media(max-width:600px){
     .topbar.topbar{padding:24px 24px 12px;font-size:10px;letter-spacing:0}
     .topbar-brand{font-size:18px}
@@ -353,7 +353,7 @@
     padding-top:32px;
     border-top:1px solid var(--line);
     display:grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: 1fr 1fr 2fr;
     gap:24px;
     font-family:var(--mono);
     font-size:12px;
@@ -625,25 +625,6 @@
     max-width:14ch;
   }
   .contact h2 em{font-style:italic; color:var(--terra)}
-  .countdown{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    text-align:right;
-    color:var(--ink-soft);
-  }
-  .countdown .big{
-    display:block;
-    font-family:var(--serif);
-    font-size: 72px;
-    letter-spacing:-.01em;
-    color:var(--ink);
-    line-height:1;
-    margin-bottom:6px;
-    text-transform:none;
-  }
-
   .channels{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -686,86 +667,6 @@
     font-size:12px;
     opacity:.5;
     padding-top:40px;
-  }
-
-  /* ——— contact form ——— */
-  .contact-form{
-    scroll-margin-top:80px;
-    margin-top:64px;
-    padding-top:48px;
-  }
-  .cf-intro{
-    font-family:var(--serif);
-    font-size:clamp(18px,2vw,24px);
-    line-height:1.35;
-    color:var(--ink-soft);
-    max-width:64ch;
-    text-wrap:pretty;
-    margin:0 0 40px;
-  }
-  .cf-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:28px 32px;
-  }
-  .cf-field{display:flex; flex-direction:column;}
-  .cf-field--full{grid-column:1 / -1;}
-  .cf-label{
-    font-family:var(--mono);
-    font-size:10px; letter-spacing:.25em; text-transform:uppercase;
-    color:var(--ink-soft); opacity:.7;
-    margin-bottom:10px;
-  }
-  .cf-optional{opacity:.6; text-transform:none; letter-spacing:.04em;}
-  .cf-field input,
-  .cf-field select,
-  .cf-field textarea{
-    font-family:var(--sans);
-    font-size:16px;
-    color:var(--ink);
-    background:transparent;
-    border:0;
-    border-bottom:1px solid var(--line);
-    padding:10px 0;
-    outline:none;
-    border-radius:0;
-    transition:border-color 200ms;
-    -webkit-appearance:none; appearance:none;
-  }
-  .cf-field input,.cf-field select{min-height:44px}
-  .cf-field textarea{resize:vertical; min-height:60px;}
-  .cf-field select{cursor:pointer;}
-  .cf-field input:focus,
-  .cf-field select:focus,
-  .cf-field textarea:focus{border-bottom-color:var(--terra);}
-  .cf-field input::placeholder,
-  .cf-field textarea::placeholder{color:var(--ink-soft); opacity:.4;}
-  .cf-actions{
-    margin-top:40px;
-    display:flex; align-items:center; gap:24px; flex-wrap:wrap;
-  }
-  .cf-submit{
-    font-family:var(--mono);
-    font-size:12px; letter-spacing:.1em; text-transform:uppercase;
-    color:var(--paper);
-    background:var(--ink);
-    border:0;
-    padding:16px 40px;
-    border-radius:2px;
-    cursor:pointer;
-    transition:background 200ms, opacity 200ms;
-  }
-  .cf-submit:hover{background:var(--ink-soft);}
-  .cf-submit:disabled{opacity:.5; cursor:default;}
-  .cf-status{
-    font-family:var(--mono);
-    font-size:12px; letter-spacing:.04em;
-    color:var(--ink-soft);
-  }
-  .cf-status.ok{color:var(--ink);}
-  .cf-status.err{color:var(--terra);}
-  @media (max-width:640px){
-    .cf-grid{grid-template-columns:1fr;}
   }
 
   /* ——— footer / credits ——— */
@@ -830,13 +731,13 @@
     .hero-meta{margin-top:32px; gap:20px}
     .intro-grid{grid-template-columns:1fr; gap:40px}
     .specs{grid-template-columns:repeat(2,1fr); gap:32px 24px}
+    .specs > :last-child{grid-column:1/-1}
     .values-grid{grid-template-columns:1fr; gap:48px}
     .channel .ch-value{white-space:normal; word-break:break-word}
     .location{padding:80px 24px}
     .location-grid{grid-template-columns:1fr; gap:48px}
     .contact{padding:80px 24px}
     .contact-head{flex-direction:column; align-items:flex-start}
-    .countdown{text-align:left}
     .channels{grid-template-columns:1fr; border-top:1px solid var(--line)}
     .channel + .channel{padding-left:0; border-left:none}
     .channel{padding: 28px 0}
@@ -1025,7 +926,7 @@
   "@id": "https://casabosquemontoya.com/#lodging",
   "name": "Casa Bosque Montoya",
   "url": "https://casabosquemontoya.com/",
-  "description": "Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.",
+  "description": "Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual.",
   "image": "https://casabosquemontoya.com/assets/conjunto-social.jpg",
   "email": "hola@casabosquemontoya.com",
   "telephone": "+59898246585",
@@ -1039,11 +940,6 @@
     "https://www.instagram.com/casabosquemontoya/"
   ],
   "additionalProperty": [
-    {
-      "@type": "PropertyValue",
-      "name": "Apertura",
-      "value": "2026-12-26"
-    },
     {
       "@type": "PropertyValue",
       "name": "Casas independientes",
@@ -1113,7 +1009,7 @@
 <nav class="topbar">
   <a class="topbar-brand" href="#inicio" translate="no">casa bosque</a>
   <div class="topbar-links">
-    <a href="#form" data-i18n="topbar.contact">Contacto</a>
+    <a href="#contacto" data-i18n="topbar.contact">Contacto</a>
     <a class="topbar-cta" href="#disponibilidad" data-i18n="topbar.cta">Disponibilidad</a>
   </div>
 </nav>
@@ -1137,14 +1033,6 @@
       <div class="col">
         <span class="label" data-i18n="hero.project">Proyecto</span>
         <span data-i18n-html="hero.projectValue">4 casas vacacionales</span>
-      </div>
-      <div class="col">
-        <span class="label" data-i18n="hero.opening">Apertura</span>
-        <span data-i18n="hero.openingValue">26 de Diciembre</span>
-      </div>
-      <div class="col">
-        <span class="label" data-i18n="hero.status">Estado</span>
-        <span data-i18n-html="hero.statusValue">Puesta a punto y paisajismo</span>
       </div>
     </div>
   </div>
@@ -1177,10 +1065,6 @@
         <span class="label" data-i18n="intro.specCapacity">Capacidad</span>
         <div class="v" data-i18n="intro.specCapacityValue">Hasta 4 personas</div>
         <span class="spec-detail" data-i18n="intro.specCapacityDetail">Máximo por casa · Hasta 16 personas en el complejo, distribuidas en 4 casas</span>
-      </div>
-      <div>
-        <span class="label" data-i18n="intro.specOpening">Apertura</span>
-        <div class="v" data-i18n="intro.specOpeningValue">26 de Diciembre</div>
       </div>
     </div>
   </div>
@@ -1499,10 +1383,7 @@
     <div class="section-label" data-i18n="contact.sectionLabel">Contacto — 07</div>
 
     <div class="contact-head">
-      <h2 data-i18n-html="contact.title">Dejá tu<br>mensaje, te<br><em>escribimos.</em></h2>
-      <div class="countdown">
-        <span style="opacity:.6" data-i18n="contact.opening">Apertura 26 de Diciembre</span>
-      </div>
+      <h2 data-i18n-html="contact.title">¿Tenés alguna duda?<br><em>Escribinos.</em></h2>
     </div>
 
     <div class="channels">
@@ -1521,56 +1402,11 @@
       <a class="channel" href="https://www.instagram.com/casabosquemontoya/" target="_blank" rel="noopener">
         <span class="ch-label">Instagram</span>
         <span class="ch-value">@casabosquemontoya</span>
-        <span class="ch-sub" data-i18n="contact.igSub">Seguí el avance de la obra</span>
+        <span class="ch-sub" data-i18n="contact.igSub">Descubrí Casa Bosque</span>
         <span class="arrow" data-i18n="contact.igCta">→ Seguir</span>
       </a>
     </div>
 
-    <!-- ——— FORM DE CONTACTO ——— -->
-    <form class="contact-form" id="form" novalidate>
-      <p class="cf-intro" data-i18n="form.intro">Las reservas ya están abiertas. Consultanos por disponibilidad y precios para tu estadía en Casa Bosque.</p>
-      <div class="cf-grid">
-        <label class="cf-field">
-          <span class="cf-label" data-i18n="form.name">Nombre</span>
-          <input type="text" name="nombre" required maxlength="120" autocomplete="name">
-        </label>
-        <label class="cf-field">
-          <span class="cf-label" data-i18n="form.email">Email</span>
-          <input type="email" name="email" required maxlength="254" autocomplete="email" inputmode="email">
-        </label>
-        <label class="cf-field">
-          <span class="cf-label" data-i18n="form.reason">Motivo</span>
-          <select name="motivo">
-            <option value="alquiler" data-i18n="form.reasonRent">Alquiler verano</option>
-            <option value="invernal" data-i18n="form.reasonWinter">Alquiler invernal</option>
-            <option value="anual" data-i18n="form.reasonAnnual">Alquiler anual</option>
-            <option value="info" data-i18n="form.reasonInfo">Saber más del proyecto</option>
-          </select>
-        </label>
-        <label class="cf-field">
-          <span class="cf-label" data-i18n="form.source">¿Cómo nos conociste? (opcional)</span>
-          <select name="origen">
-            <option value="" data-i18n="form.sourceEmpty">Seleccioná una opción</option>
-            <option value="instagram" data-i18n="form.sourceInstagram">Instagram</option>
-            <option value="google" data-i18n="form.sourceGoogle">Google</option>
-            <option value="recomendacion" data-i18n="form.sourceRecommendation">Recomendación</option>
-            <option value="pasando" data-i18n="form.sourcePassing">Pasando por el lugar</option>
-            <option value="inmobiliaria" data-i18n="form.sourceAgency">Inmobiliaria</option>
-            <option value="otro" data-i18n="form.sourceOther">Otro</option>
-          </select>
-        </label>
-        <label class="cf-field cf-field--full">
-          <span class="cf-label"><span data-i18n="form.message">Mensaje</span> <span class="cf-optional" data-i18n="form.optional">(opcional)</span></span>
-          <textarea name="mensaje" rows="3" maxlength="5000"></textarea>
-        </label>
-      </div>
-      <!-- honeypot anti-spam -->
-      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <div class="cf-actions">
-        <button type="submit" class="cf-submit" data-i18n="form.submit">Enviar</button>
-        <span class="cf-status" id="cfStatus" role="status" aria-live="polite"></span>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -1809,7 +1645,7 @@
         'footer.place': 'La Barra, Uruguay',
         'language.label': 'Idioma',
         'meta.title': 'Casa Bosque Montoya | Alquiler de casas en La Barra',
-        'meta.description': 'Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual. Apertura el 26 de diciembre de 2026.',
+        'meta.description': 'Cuatro casas para 4 personas cada una en Montoya, La Barra, a unos 500 m del mar. Alquiler de verano, invernal y anual.',
         'topbar.contact': 'Contacto',
         'topbar.cta': 'Disponibilidad',
         'hero.bgAlt': 'Sendero entre las casas y el jardín',
@@ -1817,10 +1653,6 @@
         'hero.location': 'Ubicación',
         'hero.project': 'Proyecto',
         'hero.projectValue': '4 casas vacacionales',
-        'hero.opening': 'Apertura',
-        'hero.openingValue': '26 de Diciembre',
-        'hero.status': 'Estado',
-        'hero.statusValue': 'Puesta a punto y paisajismo',
         'intro.sectionLabel': 'Un proyecto — 01',
         'intro.title': 'Un lugar<br>para estar<br><em>tranquilo.</em>',
         'intro.lead': 'Un proyecto a escala humana en el corazón de <span translate="no">Montoya</span>. Cuatro unidades independientes que conviven con el bosque nativo, respetando el entorno y la tranquilidad.',
@@ -1830,8 +1662,6 @@
         "intro.specCapacity": "Capacidad",
         "intro.specCapacityValue": "Hasta 4 personas",
         "intro.specCapacityDetail": "Máximo por casa · Hasta 16 personas en el complejo, distribuidas en 4 casas",
-        'intro.specOpening': 'Apertura',
-        'intro.specOpeningValue': '26 de Diciembre',
         'gallery.photo1': 'El conjunto',
         'gallery.photo2': 'Árboles nativos',
         'gallery.grill': 'Parrilla a gas en el deck',
@@ -1915,36 +1745,13 @@
         'hosts.storyLabel': 'Nuestro viaje en La Nación (se abre en otra pestaña)',
         'hosts.photoCredit': 'Foto:',
         'contact.sectionLabel': 'Contacto — 07',
-        'contact.title': 'Dejá tu<br>mensaje, te<br><em>escribimos.</em>',
-        'contact.opening': 'Apertura 26 de Diciembre',
+        'contact.title': '¿Tenés alguna duda?<br><em>Escribinos.</em>',
         'contact.emailSub': 'Respondemos en 24–48 h',
         'contact.emailCta': '→ Escribir',
         'contact.waSub': 'Mensajes, consultas, reservas',
         'contact.waCta': '→ Chatear',
-        'contact.igSub': 'Seguí el avance de la obra',
+        'contact.igSub': 'Descubrí Casa Bosque',
         'contact.igCta': '→ Seguir',
-        'form.intro': 'Las reservas ya están abiertas. Consultanos por disponibilidad y precios para tu estadía en Casa Bosque.',
-        'form.name': 'Nombre',
-        'form.email': 'Email',
-        "form.source": "¿Cómo nos conociste? (opcional)",
-        "form.sourceEmpty": "Seleccioná una opción",
-        "form.sourceInstagram": "Instagram",
-        "form.sourceGoogle": "Google",
-        "form.sourceRecommendation": "Recomendación",
-        "form.sourcePassing": "Pasando por el lugar",
-        "form.sourceAgency": "Inmobiliaria",
-        "form.sourceOther": "Otro",
-        'form.reason': 'Motivo',
-        'form.reasonInfo': 'Saber más del proyecto',
-        'form.reasonRent': 'Alquiler verano',
-        'form.reasonWinter': 'Alquiler invernal',
-        'form.reasonAnnual': 'Alquiler anual',
-        'form.message': 'Mensaje',
-        'form.optional': '(opcional)',
-        'form.submit': 'Enviar',
-        'form.sending': 'Enviando…',
-        'form.ok': '¡Gracias! Te escribimos pronto.',
-        'form.err': 'No se pudo enviar. Probá de nuevo o escribinos por email.',
         'footer.buildLabel': 'Construcción',
         'footer.archLabel': 'Arquitectura y dirección',
         'footer.locLabel': 'Ubicación',
@@ -1957,7 +1764,7 @@
         'footer.place': 'La Barra, Uruguay',
         'language.label': 'Language',
         'meta.title': 'Casa Bosque Montoya | Holiday homes in La Barra',
-        'meta.description': 'Four homes for up to 4 guests each in Montoya, La Barra, around 500 m from the beach. Summer, winter and annual rentals. Opening December 26, 2026.',
+        'meta.description': 'Four homes for up to 4 guests each in Montoya, La Barra, around 500 m from the beach. Summer, winter and annual rentals.',
         'topbar.contact': 'Contact',
         'topbar.cta': 'Availability',
         'hero.bgAlt': 'Garden path between the houses',
@@ -1965,10 +1772,6 @@
         'hero.location': 'Location',
         'hero.project': 'Project',
         'hero.projectValue': '4 vacation homes',
-        'hero.opening': 'Opening',
-        'hero.openingValue': 'December 26',
-        'hero.status': 'Status',
-        'hero.statusValue': 'Final preparations and landscaping',
         'intro.sectionLabel': 'A project — 01',
         'intro.title': 'A place<br>to feel<br><em>at peace.</em>',
         'intro.lead': 'A human-scale project in the heart of <span translate="no">Montoya</span>. Four independent homes set among the native trees, respecting the landscape and its quiet.',
@@ -1978,8 +1781,6 @@
         "intro.specCapacity": "Capacity",
         "intro.specCapacityValue": "Up to 4 guests",
         "intro.specCapacityDetail": "Maximum per home · Up to 16 guests across the 4 homes",
-        'intro.specOpening': 'Opening',
-        'intro.specOpeningValue': 'December 26',
         'gallery.photo1': 'The grounds',
         'gallery.photo2': 'Native trees',
         'gallery.grill': 'Gas grill on the deck',
@@ -2063,36 +1864,13 @@
         'hosts.storyLabel': 'Our trip in La Nación (opens in a new tab)',
         'hosts.photoCredit': 'Photo:',
         'contact.sectionLabel': 'Contact — 07',
-        'contact.title': "Drop us a<br>message, we'll<br><em>write back.</em>",
-        'contact.opening': 'Opening December 26',
+        'contact.title': "Any questions?<br><em>Get in touch.</em>",
         'contact.emailSub': 'We reply in 24–48 h',
         'contact.emailCta': '→ Write',
         'contact.waSub': 'Messages, questions, reservations',
         'contact.waCta': '→ Chat',
-        'contact.igSub': 'Follow construction progress',
+        'contact.igSub': 'Discover Casa Bosque',
         'contact.igCta': '→ Follow',
-        'form.intro': "Bookings are now open. Contact us for availability and rates for your stay at Casa Bosque.",
-        'form.name': 'Name',
-        'form.email': 'Email',
-        "form.source": "How did you hear about us? (optional)",
-        "form.sourceEmpty": "Select an option",
-        "form.sourceInstagram": "Instagram",
-        "form.sourceGoogle": "Google",
-        "form.sourceRecommendation": "Word of mouth",
-        "form.sourcePassing": "Walking or driving past",
-        "form.sourceAgency": "Real estate agency",
-        "form.sourceOther": "Other",
-        'form.reason': 'Reason',
-        'form.reasonInfo': 'Learn more about the project',
-        'form.reasonRent': 'Summer rental',
-        'form.reasonWinter': 'Winter rental',
-        'form.reasonAnnual': 'Annual rental',
-        'form.message': 'Message',
-        'form.optional': '(optional)',
-        'form.submit': 'Send',
-        'form.sending': 'Sending…',
-        'form.ok': 'Thanks! We\'ll be in touch soon.',
-        'form.err': "Couldn't send. Try again or email us.",
         'footer.buildLabel': 'Construction',
         'footer.archLabel': 'Architecture and supervision',
         'footer.locLabel': 'Location',
@@ -2104,7 +1882,7 @@
       pt: {
         "language.label": "Idioma",
         "meta.title": "Casa Bosque Montoya | Casas para alugar em La Barra",
-        "meta.description": "Quatro casas para até 4 pessoas cada em Montoya, La Barra, a cerca de 500 m do mar. Aluguel de verão, de inverno e anual. Abertura em 26 de dezembro de 2026.",
+        "meta.description": "Quatro casas para até 4 pessoas cada em Montoya, La Barra, a cerca de 500 m do mar. Aluguel de verão, de inverno e anual.",
         "topbar.contact": "Contato",
         "topbar.cta": "Disponibilidade",
         "hero.bgAlt": "Caminho entre as casas e o jardim",
@@ -2112,18 +1890,12 @@
         "hero.location": "Localização",
         "hero.project": "Projeto",
         "hero.projectValue": "4 casas de temporada",
-        "hero.opening": "Abertura",
-        "hero.openingValue": "26 de dezembro",
-        "hero.status": "Etapa",
-        "hero.statusValue": "Ajustes finais e paisagismo",
         "intro.sectionLabel": "O projeto — 01",
         "intro.title": "Um lugar<br>para ficar<br><em>à vontade</em>.",
         "intro.lead": "Um projeto em escala humana no coração de <span translate=\"no\">Montoya</span>. Quatro casas independentes em meio à mata nativa, em harmonia com a paisagem e o sossego do lugar.",
         "intro.body": "Um lugar para curtir em família, esquecer o barulho, andar descalço na areia e ouvir o vento nos pinheiros. Um refúgio pertinho do mar. Daqueles que dão vontade de voltar.",
         "intro.specUnits": "Unidades",
         "intro.specSea": "Até o mar",
-        "intro.specOpening": "Abertura",
-        "intro.specOpeningValue": "26 de dezembro",
         "gallery.photo1": "O conjunto",
         "gallery.photo2": "Árvores nativas",
         'gallery.grill': 'Churrasqueira a gás no deque',
@@ -2183,28 +1955,13 @@
         "hosts.storyLabel": "Nossa viagem no La Nación (abre em outra aba)",
         "hosts.photoCredit": "Foto:",
         "contact.sectionLabel": "Contato — 07",
-        "contact.title": "Deixe sua<br>mensagem.<br><em>A gente responde.</em>",
-        "contact.opening": "Abertura em 26 de dezembro",
+        "contact.title": "Alguma dúvida?<br><em>Fale com a gente.</em>",
         "contact.emailSub": "Respondemos em 24 a 48 horas",
         "contact.emailCta": "→ Escrever",
         "contact.waSub": "Mensagens, dúvidas e reservas",
         "contact.waCta": "→ Conversar",
-        "contact.igSub": "Acompanhe o andamento da obra",
+        "contact.igSub": "Conheça a Casa Bosque",
         "contact.igCta": "→ Seguir",
-        "form.intro": "As reservas já estão abertas. Consulte a disponibilidade e os valores para sua estadia na Casa Bosque.",
-        "form.name": "Nome",
-        "form.email": "E-mail",
-        "form.reason": "Assunto",
-        "form.reasonInfo": "Conhecer melhor o projeto",
-        "form.reasonRent": "Aluguel de verão",
-        "form.reasonWinter": "Aluguel de inverno",
-        "form.reasonAnnual": "Aluguel anual",
-        "form.message": "Mensagem",
-        "form.optional": "(opcional)",
-        "form.submit": "Enviar",
-        "form.sending": "Enviando…",
-        "form.ok": "Obrigado! Em breve entraremos em contato.",
-        "form.err": "Não foi possível enviar. Tente novamente ou fale com a gente por e-mail.",
         "footer.buildLabel": "Construção",
         "footer.archLabel": "Arquitetura e direção",
         "footer.locLabel": "Localização",
@@ -2237,14 +1994,6 @@
         "layouts.kitchen": "Cozinha",
         "layouts.toilet": "Lavabo",
         "layouts.note": "Plantas ilustrativas · Sem escala. As casas do mesmo tipo podem ter plantas espelhadas.",
-        "form.source": "Como você nos conheceu? (opcional)",
-        "form.sourceEmpty": "Selecione uma opção",
-        "form.sourceInstagram": "Instagram",
-        "form.sourceGoogle": "Google",
-        "form.sourceRecommendation": "Indicação",
-        "form.sourcePassing": "Passei pelo local",
-        "form.sourceAgency": "Imobiliária",
-        "form.sourceOther": "Outro",
         "footer.place": "La Barra, Uruguai"
       },
     };
@@ -2350,54 +2099,6 @@
   })();
 </script>
 
-<script>
-  // Contact form → /api/contacto
-  (function () {
-    const form = document.getElementById('form');
-    if (!form) return;
-    const statusEl = document.getElementById('cfStatus');
-    const btn = form.querySelector('.cf-submit');
-
-    const t = (key, fallback) => {
-      const d = window.__cbmDict || {};
-      return d[key] !== undefined ? d[key] : fallback;
-    };
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (btn.disabled || !form.reportValidity()) return;
-      statusEl.className = 'cf-status';
-      statusEl.textContent = t('form.sending', 'Enviando…');
-      btn.disabled = true;
-
-      const data = Object.fromEntries(new FormData(form).entries());
-      data.locale = window.__cbmLocale || 'es';
-
-      try {
-        const res = await fetch('/api/contacto', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data),
-        });
-        const json = await res.json().catch(() => ({}));
-        if (res.ok && json.ok) {
-          window.trackMontoya?.('Formulario', {estado:'enviado'});
-          form.reset();
-          statusEl.className = 'cf-status ok';
-          statusEl.textContent = t('form.ok', '¡Gracias! Te escribimos pronto.');
-        } else {
-          throw new Error('send failed');
-        }
-      } catch (err) {
-        window.trackMontoya?.('Formulario', {estado:'error'});
-        statusEl.className = 'cf-status err';
-        statusEl.textContent = t('form.err', 'No se pudo enviar. Probá de nuevo o escribinos por email.');
-      } finally {
-        btn.disabled = false;
-      }
-    });
-  })();
-</script>
 </body>
 
 </html>

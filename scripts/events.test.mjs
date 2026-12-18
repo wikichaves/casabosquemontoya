@@ -7,7 +7,7 @@ const code = readFileSync(new URL('../visitor-events.js',import.meta.url),'utf8'
 function setup(){
   const events=[], listeners={};
   const window={va:(type,event)=>events.push([type,event.name,{...event.data}])};
-  runInNewContext(code,{window, document:{addEventListener:(type,fn)=>listeners[type]=fn}});
+  runInNewContext(code,{window, location:{origin:"https://casabosquemontoya.com"}, document:{documentElement:{lang:"es"},addEventListener:(type,fn)=>listeners[type]=fn}});
   function click(url,selector='',defaultPrevented=false){
     const link=new URL(url);
     link.closest=s=>s===selector;
