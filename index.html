@@ -373,10 +373,8 @@
   .specs .spec-detail{display:block; margin-top:10px; font-family:var(--sans);font-size:14px;line-height:1.4;letter-spacing:0;color:var(--ink-soft)}
 
   /* ——— houses ——— */
-  .bosque-views,.bosque-homes{display:grid;gap:clamp(16px,2vw,32px)}
-  .bosque-views{grid-template-columns:1.6fr 1fr;margin:0 0 40px}
-  .bosque-views img,.bosque-homes img{display:block;width:100%;object-fit:cover}
-  .bosque-views img{height:clamp(170px,29vw,450px)}
+  .bosque-homes{display:grid;gap:clamp(16px,2vw,32px)}
+  .bosque-homes img{display:block;width:100%;object-fit:cover}
   .bosque-homes{grid-template-columns:repeat(4,1fr);margin:0 0 64px}
   .bosque-homes article{display:flex;flex-direction:column}
   .bosque-homes img{aspect-ratio:4/3}
@@ -385,7 +383,7 @@
   .bosque-homes a{margin-top:auto;align-self:flex-start;padding:12px 0;color:var(--ink);font:500 14px var(--mono);text-decoration:underline;text-underline-offset:5px}
   .bosque-homes a:hover{color:var(--terra)}
   @media(max-width:1000px){.bosque-homes{grid-template-columns:repeat(2,1fr);row-gap:36px}}
-  @media(max-width:560px){.bosque-homes{grid-template-columns:1fr}.bosque-views{gap:8px}}
+  @media(max-width:560px){.bosque-homes{grid-template-columns:1fr}}
   .houses{background:var(--paper)}
   .houses-heading{display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:48px}
   .houses h2{font-family:var(--serif); font-weight:400; font-size:clamp(36px,4vw,56px); line-height:1.1; letter-spacing:-.01em; margin:0}
@@ -483,7 +481,7 @@
   .t7{grid-column: span 4; grid-row: span 6}
   .t8{grid-column: span 12; grid-row: span 7}
   .t9{grid-column: span 12; grid-row: span 6}
-  .gallery-grid.aerial{display:block; margin-top:20px}
+  .gallery-grid.aerial{display:block; margin:0 0 40px}
   .aerial .tile{aspect-ratio:1672/941}
   .gallery-note{
     margin-top:28px;
@@ -863,7 +861,6 @@
     .channels{grid-template-columns:1fr; border-top:1px solid var(--line)}
     .channel + .channel{padding-left:0; border-left:none}
     .channel{padding: 28px 0}
-    .gallery-grid.aerial{margin-top:14px}
     .gallery-grid{grid-template-columns:1fr; grid-auto-rows: clamp(64px, 20vw, 104px); gap:14px}
     .t1,.t2,.t3,.t4,.t5,.t6,.t7{grid-column:span 1; grid-row:span 4}
     .t8{grid-column:span 1; grid-row:span 4}
@@ -1267,13 +1264,6 @@
       </figure>
     </div>
 
-    <div class="gallery-grid aerial">
-      <figure class="tile" data-full="assets/montoya-aerea.webp">
-        <img loading="lazy" decoding="async" src="assets/montoya-aerea.webp" srcset="assets/montoya-aerea-800.webp 800w, assets/montoya-aerea.webp 1672w" sizes="100vw" data-i18n-attr="alt:gallery.aerial" alt="Vista aérea del complejo de cuatro casas" width="1672" height="941">
-        <figcaption class="cap" data-i18n="gallery.aerial">Vista aérea del complejo de cuatro casas</figcaption>
-      </figure>
-    </div>
-
     <div class="gallery-note">
       <div><span data-i18n="gallery.noteArch">Arquitectura</span>: <a href="https://francobeverati.com/" target="_blank" rel="noopener noreferrer" translate="no">Franco Beverati</a></div>
       <span><span data-i18n="gallery.notePhoto">Fotografía</span>: <a href="https://agustinaperretta.com/" target="_blank" rel="noopener noreferrer" translate="no">Agustina Perretta</a></span>
@@ -1287,11 +1277,13 @@
     <div class="section-label" data-i18n="houses.sectionLabel">Las casas — 03</div>
     <div class="houses-heading">
       <h2 id="houses-title" data-i18n-html="houses.title">Cuatro casas.<br>Un mismo <em>bosque.</em></h2>
-      <p data-i18n="houses.intro">Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.</p>
+      <p data-i18n="houses.intro">Cada casa aloja hasta cuatro personas. Vení con otras familias y compartan las vacaciones, cada una en su propia casa.</p>
     </div>
-    <div class="bosque-views">
-      <img loading="lazy" src="/assets/montoya-1-13.webp" decoding="async" srcset="/assets/montoya-1-13-800.webp 800w, /assets/montoya-1-13.webp 1440w" sizes="60vw" alt="">
-      <img loading="lazy" src="/assets/montoya-1-12.webp" decoding="async" srcset="/assets/montoya-1-12-800.webp 800w, /assets/montoya-1-12.webp 1440w" sizes="38vw" alt="">
+    <div class="gallery-grid aerial">
+      <figure class="tile" data-full="assets/montoya-aerea.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-aerea.webp" srcset="assets/montoya-aerea-800.webp 800w, assets/montoya-aerea.webp 1672w" sizes="100vw" data-i18n-attr="alt:gallery.aerial" alt="Vista aérea del complejo de cuatro casas" width="1672" height="941">
+        <figcaption class="cap" data-i18n="gallery.aerial">Vista aérea del complejo de cuatro casas</figcaption>
+      </figure>
     </div>
     <form id="disponibilidad" hidden>
       <h3>Buscar disponibilidad</h3>
@@ -2015,7 +2007,7 @@
         'houses.planNote': 'Distribución orientativa · Sin escala. Frente a Reserva Montoya.',
 
         'houses.title': 'Cuatro casas.<br>Un mismo <em>bosque.</em>',
-        'houses.intro': 'Cada casa aloja hasta cuatro personas. Las cuatro comparten un jardín con senderos y juegos de madera entre los árboles.',
+        'houses.intro': 'Cada casa aloja hasta cuatro personas. Vení con otras familias y compartan las vacaciones, cada una en su propia casa.',
         'houses.planFloors1': '1 planta',
         'houses.planFloors2': '2 plantas',
         'houses.house1': 'Casa 1',
@@ -2171,7 +2163,7 @@
         'houses.planNote': 'Indicative layout · Not to scale. Facing Reserva Montoya.',
 
         'houses.title': 'Four houses.<br>One shared <em>forest.</em>',
-        'houses.intro': 'Each house sleeps up to four. The four houses share a garden with winding paths and a wooden playground under the trees.',
+        'houses.intro': 'Each house sleeps up to four. Spend your vacation together, with a house for each family.',
         'houses.planFloors1': '1 story',
         'houses.planFloors2': '2 stories',
         'houses.house1': 'House 1',
@@ -2295,7 +2287,7 @@
         "houses.planDesc": "A Reserva Montoya fica do outro lado da Calle Mouriel. Acima, a Casa 1 à esquerda e a Casa 3 à direita. Abaixo, a Casa 2 à esquerda e a Casa 4 à direita. Caminhos ligam as casas.",
         "houses.planNote": "Planta ilustrativa · Sem escala. Em frente à Reserva Montoya.",
         "houses.title": "Quatro casas.<br>Um só <em>bosque</em>.",
-        "houses.intro": "Cada casa recebe até quatro pessoas. As quatro compartilham um jardim com caminhos e brinquedos de madeira entre as árvores.",
+        "houses.intro": "Cada casa recebe até quatro pessoas. Viaje com outras famílias e curta as férias em grupo, cada família na sua casa.",
         "houses.planFloors1": "Térrea",
         "houses.planFloors2": "2 andares",
         "houses.house1": "Casa 1",
