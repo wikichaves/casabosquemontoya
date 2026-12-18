@@ -483,6 +483,8 @@
   .t7{grid-column: span 4; grid-row: span 6}
   .t8{grid-column: span 12; grid-row: span 7}
   .t9{grid-column: span 12; grid-row: span 6}
+  .gallery-grid.aerial{display:block; margin-top:20px}
+  .aerial .tile{aspect-ratio:1672/941}
   .gallery-note{
     margin-top:28px;
     font-family:var(--mono);
@@ -861,6 +863,7 @@
     .channels{grid-template-columns:1fr; border-top:1px solid var(--line)}
     .channel + .channel{padding-left:0; border-left:none}
     .channel{padding: 28px 0}
+    .gallery-grid.aerial{margin-top:14px}
     .gallery-grid{grid-template-columns:1fr; grid-auto-rows: clamp(64px, 20vw, 104px); gap:14px}
     .t1,.t2,.t3,.t4,.t5,.t6,.t7{grid-column:span 1; grid-row:span 4}
     .t8{grid-column:span 1; grid-row:span 4}
@@ -1261,6 +1264,13 @@
       <figure class="tile t1" data-full="assets/montoya-1-3.webp">
         <img loading="lazy" decoding="async" src="assets/montoya-1-3.webp" srcset="assets/montoya-1-3-800.webp 800w, assets/montoya-1-3.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo11" alt="Dormitorio con ventanal" width="1440" height="960">
         <figcaption class="cap" data-i18n="gallery.photo11">Dormitorio con ventanal</figcaption>
+      </figure>
+    </div>
+
+    <div class="gallery-grid aerial">
+      <figure class="tile" data-full="assets/montoya-aerea.webp">
+        <img loading="lazy" decoding="async" src="assets/montoya-aerea.webp" srcset="assets/montoya-aerea-800.webp 800w, assets/montoya-aerea.webp 1672w" sizes="100vw" data-i18n-attr="alt:gallery.aerial" alt="Vista aérea del complejo de cuatro casas" width="1672" height="941">
+        <figcaption class="cap" data-i18n="gallery.aerial">Vista aérea del complejo de cuatro casas</figcaption>
       </figure>
     </div>
 
@@ -1967,6 +1977,7 @@
         'gallery.photo11': 'Dormitorio con ventanal',
         'gallery.sectionLabel': 'Proyecto — 02',
         'gallery.title': 'Las casas y el <em style="font-style:italic;color:var(--terra)">jardín</em>.',
+        'gallery.aerial': 'Vista aérea del complejo de cuatro casas',
         'gallery.noteArch': 'Arquitectura',
         'gallery.photo12': 'Ducha con luz natural',
         'gallery.notePhoto': 'Fotografía',
@@ -2122,6 +2133,7 @@
         'gallery.photo11': 'Bedroom with a picture window',
         'gallery.sectionLabel': 'Project — 02',
         'gallery.title': 'The houses and <em style="font-style:italic;color:var(--terra)">garden</em>.',
+        'gallery.aerial': 'Aerial view of the four houses',
         'gallery.noteArch': 'Architecture',
         'gallery.photo12': 'Sunlit shower',
         'gallery.notePhoto': 'Photography',
@@ -2273,6 +2285,7 @@
         "gallery.photo11": "Quarto com janela ampla",
         "gallery.sectionLabel": "Projeto — 02",
         "gallery.title": "As casas e o <em style=\"font-style:italic;color:var(--terra)\">jardim</em>.",
+        'gallery.aerial': 'Vista aérea do conjunto de quatro casas',
         "gallery.noteArch": "Arquitetura",
         "gallery.photo12": "Chuveiro com luz natural",
         "gallery.notePhoto": "Fotografia",
