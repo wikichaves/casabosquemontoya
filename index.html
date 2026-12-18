@@ -472,6 +472,8 @@
     backdrop-filter:blur(6px);
   }
   /* tile layout — uniform module grid (height via grid-row span) */
+  @media(min-width:901px){.grill,.grill + .tile,.grill + .tile + .tile{grid-row:span 4}}
+  .grill img{object-position:35% center}
   .t1{grid-column: span 8; grid-row: span 6}
   .t2{grid-column: span 4; grid-row: span 6}
   .t3{grid-column: span 4; grid-row: span 6}
@@ -1230,7 +1232,11 @@
         <img loading="lazy" decoding="async" src="assets/montoya-2-1.webp" srcset="assets/montoya-2-1-800.webp 800w, assets/montoya-2-1.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo3" alt="Living con salida al deck" width="1440" height="960">
         <figcaption class="cap" data-i18n="gallery.photo3">Living con salida al deck</figcaption>
       </figure>
-      <figure class="tile t1" data-full="assets/montoya-1-1.webp">
+      <figure class="tile t2 grill" data-full="assets/parrilla-deck.webp">
+        <img loading="lazy" decoding="async" src="assets/parrilla-deck.webp" srcset="assets/parrilla-deck-800.webp 800w, assets/parrilla-deck.webp 1536w" sizes="(max-width:900px) 100vw, 420px" data-i18n-attr="alt:gallery.grill" alt="Parrilla a gas en el deck" width="1536" height="1024">
+        <figcaption class="cap" data-i18n="gallery.grill">Parrilla a gas en el deck</figcaption>
+      </figure>
+      <figure class="tile t2" data-full="assets/montoya-1-1.webp">
         <img loading="lazy" decoding="async" src="assets/montoya-1-1.webp" srcset="assets/montoya-1-1-800.webp 800w, assets/montoya-1-1.webp 1440w" sizes="(max-width:900px) 100vw, 820px" data-i18n-attr="alt:gallery.photo5" alt="Cocina y comedor" width="1440" height="960">
         <figcaption class="cap" data-i18n="gallery.photo5">Cocina y comedor</figcaption>
       </figure>
@@ -1958,6 +1964,7 @@
         'intro.specOpeningValue': '26 de Diciembre',
         'gallery.photo1': 'El conjunto',
         'gallery.photo2': 'Árboles nativos',
+        'gallery.grill': 'Parrilla a gas en el deck',
         'gallery.photo3': 'Living con salida al deck',
         'gallery.photo4': 'Baño con luz natural',
         'gallery.photo5': 'Cocina y comedor',
@@ -2114,6 +2121,7 @@
         'intro.specOpeningValue': 'December 26',
         'gallery.photo1': 'The grounds',
         'gallery.photo2': 'Native trees',
+        'gallery.grill': 'Gas grill on the deck',
         'gallery.photo3': 'Living room opening onto the deck',
         'gallery.photo4': 'Sunlit bathroom',
         'gallery.photo5': 'Kitchen and dining area',
@@ -2266,6 +2274,7 @@
         "intro.specOpeningValue": "26 de dezembro",
         "gallery.photo1": "O conjunto",
         "gallery.photo2": "Árvores nativas",
+        'gallery.grill': 'Churrasqueira a gás no deque',
         "gallery.photo3": "Sala com acesso ao deque",
         "gallery.photo4": "Banheiro com luz natural",
         "gallery.photo5": "Cozinha e sala de jantar",

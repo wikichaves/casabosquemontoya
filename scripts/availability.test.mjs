@@ -24,10 +24,10 @@ test('only the smallest groups are returned',()=>{
   assert.equal(packagesFor(houses,{...group,children:2})[0].length,1);
   assert.equal(packagesFor(houses,{...group,adults:10})[0].length,4);
 });
-test('six gallery rows alternate landscape and portrait',async()=>{
+test('six gallery rows include a three-photo row for the grill, kitchen and bedroom',async()=>{
   const {readFileSync}=await import('node:fs');
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-  assert.equal([...html.matchAll(/<figure class="tile t(\d)"/g)].map(m=>m[1]).join(''),'122112211221');
+  assert.equal([...html.matchAll(/<figure class="tile t(\d)\b/g)].map(m=>m[1]).join(''),'1221' + '222' + '211221');
 });
 
 import {searchUrl,readParty} from '../availability.js';
