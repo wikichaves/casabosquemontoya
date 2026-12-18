@@ -79,3 +79,54 @@
   background:var(--ink);color:var(--sand);font:14px/1.45 var(--sans);
   border-radius:6px;box-shadow:0 4px 14px #0002;
 }
+
+#disponibilidad .date-trigger{
+  display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;
+  margin-top:8px;background:transparent;border:1px solid var(--ink);padding:0 14px;
+  font:16px var(--sans);text-align:left
+}
+#disponibilidad .date-trigger:hover{background:var(--sand)}
+.date-trigger svg{flex:none}
+.stay-calendar{
+  padding:28px 32px;margin:auto;width:min(792px,95vw);max-width:none;max-height:92dvh;
+  background:var(--paper);color:var(--ink);border:0;border-radius:12px;
+  box-shadow:0 16px 70px #102c3440;font:16px var(--sans);overscroll-behavior:contain
+}
+.stay-calendar::backdrop{background:rgb(12 43 49 / 40%)}
+html:has(.stay-calendar[open]){overflow:hidden}
+.stay-calendar button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+.stay-calendar button:disabled{opacity:.3;cursor:default}
+.stay-calendar button:focus-visible{outline:2px solid var(--terra);outline-offset:-2px}
+.stay-top,.stay-foot,.stay-nav{display:flex;align-items:center;justify-content:space-between}
+.stay-top{border-bottom:1px solid var(--line);padding-bottom:18px}
+.stay-top h2{font:400 40px/1.1 var(--serif);margin:0}
+.stay-calendar .dismiss{font-size:28px;font-weight:300}
+.stay-nav{position:relative;top:16px;height:0;transform:translateY(22px);pointer-events:none}
+.stay-nav button,.stay-top button{width:40px;height:40px;border-radius:50%;font-size:22px;pointer-events:auto}
+.stay-nav button{border:1px solid var(--line)}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:16px 0 24px}
+.month{display:grid;grid-template-columns:repeat(7,1fr);align-content:start;text-align:center;row-gap:4px}
+.month h3{grid-column:1/-1;font:400 27px/44px var(--serif);margin:0}
+.month h3:first-letter{text-transform:uppercase}
+.month small{font:12px/34px var(--mono);text-transform:uppercase;color:var(--ink-soft)}
+.month button{height:42px;font-variant-numeric:tabular-nums;border-radius:24px}
+.month button.between{border-radius:0;background:#e0e5da}
+.stay-calendar button:enabled:hover{background:var(--sand)}
+.stay-calendar button[aria-pressed=true],.stay-calendar .apply{background:var(--ink);color:var(--paper)}
+.stay-calendar button[aria-pressed=true]:hover,.stay-calendar .apply:enabled:hover{background:var(--ink-soft)}
+.stay-foot{border-top:1px solid var(--line);padding-top:18px;gap:8px;font-size:14px}
+.stay-foot span{text-align:center}
+.stay-foot .clear{text-decoration:underline;text-underline-offset:4px;min-height:40px}
+.stay-foot .apply{padding:13px 24px;border-radius:28px}
+@media(max-width:740px){
+  .stay-calendar{width:min(100%,460px);padding:20px 16px}
+  .months{grid-template-columns:1fr}
+  .stay-top h2{font-size:34px}
+  .stay-foot{flex-wrap:wrap}
+  .stay-foot span{order:-1;width:100%}
+}
+@media(max-width:520px){
+  .stay-calendar{margin:auto auto 0;border-radius:16px 16px 0 0;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  #disponibilidad .date-trigger{padding:0 8px;font-size:14px}
+  .date-trigger svg{width:16px}
+}

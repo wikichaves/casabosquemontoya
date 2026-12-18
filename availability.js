@@ -352,7 +352,9 @@ if (typeof document !== 'undefined') {
     else message.textContent=t('Revisá las fechas y los huéspedes del enlace.','Check the dates and guests in the link.', 'Confira as datas e o número de hóspedes do link.');
     requestAnimationFrame(()=>form.scrollIntoView({block:'start',behavior:'instant'}));
   }
+  window.mountStayCalendar?.(form,start,end,t,plus);
 }
+
 
 // Bind on first interaction so cloned package cards work without preloading interiors.
 if (typeof document !== 'undefined') {
