@@ -389,30 +389,7 @@
   .houses h2{font-family:var(--serif); font-weight:400; font-size:clamp(36px,4vw,56px); line-height:1.1; letter-spacing:-.01em; margin:0}
   .houses h2 em{color:var(--terra)}
   .houses-heading p{max-width:34ch; font-size:16px; line-height:1.6; color:var(--ink-soft); margin:0}
-  .houses-layout{width:100%; margin:0 auto 48px; scroll-margin-top:76px}
-  .site-plan{margin:0; padding:20px; background:var(--sand)}
-  .site-plan-drawing{position:relative}
-  .site-plan-compact{display:none}
-  .site-plan-mobile-details{display:none}
-  .site-plan-wide{width:min(100%,calc((100svh - 190px)*1.931)); aspect-ratio:1120 / 580; margin:0 auto}
-  .site-plan-wide svg{position:absolute; inset:0; height:100%; overflow:visible}
-  .site-plan-wide .plan-label{width:13%}
-  .site-plan-wide .plan-label h3{font-size:clamp(18px,2vw,25px)}
-  .site-plan-wide .plan-label p{font-size:14px}
-  @media(max-width:700px){
-    .site-plan-wide{display:none}
-    .site-plan-compact{display:block}
-    .site-plan-mobile-details{display:block; font-family:var(--mono); font-size:12px; line-height:1.6; margin-top:12px; color:var(--ink-soft)}
-  }
-  .site-plan svg{display:block; width:100%; height:auto}
-  .site-plan-wide svg{position:absolute; inset:0; height:100%; overflow:visible}
-  .site-plan figcaption{font-family:var(--mono); font-size:12px; line-height:1.6; color:var(--ink-soft); margin-top:16px}
-  .plan-house rect{fill:var(--paper); stroke:var(--terra); stroke-width:1.5}
-  .plan-label{position:absolute; transform:translate(-50%,-50%); text-align:center; width:20%; pointer-events:none; color:var(--ink)}
-  .plan-label h3{font-family:var(--serif); font-size:clamp(15px,2.7vw,27px); font-weight:400; line-height:1.15; margin:0 0 6px}
-  .plan-label p{font-size:clamp(11px,1.7vw,14px); line-height:1.25; margin:0; color:var(--ink-soft)}
   @media(max-width:900px){.houses-heading{align-items:start; flex-direction:column; gap:24px}}
-  @media(max-width:480px){.site-plan{padding:12px 0}.site-plan figcaption{padding:0 12px}.plan-label h3{margin-bottom:3px}.plan-label p{font-size:11px}}
 
   /* Simplified layouts, deliberately without dimensions or technical details. */
   .home-layouts{scroll-margin-top:72px; margin-top:64px; display:grid; grid-template-columns:1fr 1fr; gap:32px}
@@ -1335,117 +1312,6 @@
         <a href="https://airbnb.com/h/casabosquemontoya4?currency=USD" target="_blank" rel="noopener noreferrer"><span data-i18n="houses.airbnb">Ver en Airbnb</span> ↗</a>
       </article>
     </div>
-    <div class="houses-layout">
-      <figure class="site-plan">
-        <div class="site-plan-drawing site-plan-wide">
-          <svg viewBox="0 0 1120 580" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="wide-plan-title wide-plan-desc">
-            <title id="wide-plan-title" data-i18n="houses.planTitle">El conjunto, frente a Reserva Montoya</title>
-            <desc id="wide-plan-desc" data-i18n="houses.widePlanDesc">Reserva Montoya frente al predio, cruzando Calle Mouriel. Recepción en el acceso y juegos a la izquierda. A la derecha, Casa 1 y Casa 3 arriba; Casa 2 y Casa 4 abajo.</desc>
-            <rect width="1120" height="64" fill="#dce1d4"/>
-            <g fill="none" stroke="#8c9a7c" opacity=".65">
-              <circle cx="48" cy="32" r="22"/><circle cx="102" cy="48" r="24"/><circle cx="1010" cy="26" r="25"/><circle cx="1076" cy="47" r="22"/>
-            </g>
-            <text x="560" y="43" text-anchor="middle" font-family="var(--serif)" font-size="29" fill="var(--ink)" translate="no">Reserva Montoya</text>
-
-            <text x="560" y="108" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--ink-soft)" translate="no">CALLE MOURIEL</text>
-            <path d="M36 150H460 M660 150H858 M892 150H1080V560H36V150" fill="none" stroke="var(--ink-soft)"/>
-            <text transform="translate(6 350) rotate(-90)" text-anchor="middle" font-family="var(--mono)" font-size="14" letter-spacing="1" fill="var(--ink-soft)" translate="no">AVENIDA JAUREGUIBERRY</text>
-            <g fill="none" stroke="#c7bda9" stroke-width="10" stroke-linejoin="round">
-              <path d="M875 125V308 M875 352V535 M819 237H875 M897 330H930 M800 440H875 M875 497H946 M610 190V285 Q700 330 853 330"/>
-              <circle cx="875" cy="330" r="22"/>
-            </g>
-            <ellipse cx="475" cy="450" rx="76" ry="48" fill="#a8b395" opacity=".18"/>
-            <g fill="#a8b395" opacity=".55">
-              <circle cx="95" cy="195" r="18"/><circle cx="410" cy="230" r="13"/><circle cx="445" cy="248" r="11"/>
-              <circle cx="155" cy="245" r="21"/><circle cx="285" cy="200" r="18"/>
-              <circle cx="350" cy="305" r="22"/><circle cx="110" cy="345" r="19"/>
-              <circle cx="545" cy="360" r="20"/><circle cx="355" cy="510" r="17"/>
-              <circle cx="190" cy="425" r="22"/><circle cx="245" cy="465" r="18"/><circle cx="460" cy="435" r="23"/><circle cx="510" cy="470" r="17"/>
-              <circle cx="670" cy="190" r="16"/><circle cx="1035" cy="180" r="17"/><circle cx="865" cy="390" r="16"/><circle cx="1040" cy="415" r="17"/><circle cx="840" cy="540" r="15"/>
-            </g>
-            <g fill="#a8b395" opacity=".38">
-              <circle cx="220" cy="310" r="9"/><circle cx="235" cy="318" r="7"/><circle cx="240" cy="303" r="6"/>
-              <circle cx="395" cy="365" r="8"/><circle cx="410" cy="370" r="6"/>
-              <circle cx="110" cy="490" r="8"/><circle cx="125" cy="498" r="6"/>
-            </g>
-            <g class="plan-house">
-              <rect x="460" y="150" width="200" height="40"/>
-              <path d="M560 150V190" stroke="var(--terra)"/>
-              <rect x="725" y="190" width="94" height="94"/><path d="M726 201H818" stroke="var(--terra)"/>
-              <rect x="930" y="200" width="100" height="170"/><rect x="1030" y="250" width="24" height="65"/>
-              <rect x="676" y="410" width="24" height="65"/><rect x="700" y="355" width="100" height="175"/>
-              <rect x="946" y="450" width="94" height="94"/><path d="M947 533H1039" stroke="var(--terra)"/>
-            </g>
-            <g font-family="var(--mono)" font-size="13" fill="var(--ink)" text-anchor="middle">
-              <text x="510" y="176" data-i18n="houses.storage">Lavadero</text>
-              <text x="610" y="176" data-i18n="houses.reception">Recepción</text>
-              <text x="470" y="457" data-i18n="houses.playArea">Juegos</text>
-            </g>
-          </svg>
-          <div class="plan-label" style="left:68.973%;top:40.862%">
-            <h3 data-i18n="houses.house1">Casa 1</h3>
-            <p data-i18n="houses.planFloors2">2 plantas</p>
-          </div>
-          <div class="plan-label" style="left:87.500%;top:49.138%">
-            <h3 data-i18n="houses.house3">Casa 3</h3>
-            <p data-i18n="houses.planFloors1">1 planta</p>
-          </div>
-          <div class="plan-label" style="left:66.964%;top:76.293%">
-            <h3 data-i18n="houses.house2">Casa 2</h3>
-            <p data-i18n="houses.planFloors1">1 planta</p>
-          </div>
-          <div class="plan-label" style="left:88.616%;top:85.690%">
-            <h3 data-i18n="houses.house4">Casa 4</h3>
-            <p data-i18n="houses.planFloors2">2 plantas</p>
-          </div>
-        </div>
-        <div class="site-plan-drawing site-plan-compact">
-        <svg viewBox="0 0 540 650" role="img" aria-labelledby="plan-title plan-desc">
-          <title id="plan-title" data-i18n="houses.planTitle">El conjunto, frente a Reserva Montoya</title>
-          <desc id="plan-desc" data-i18n="houses.planDesc">Reserva Montoya está al otro lado de Calle Mouriel. Casa 1 arriba a la izquierda, Casa 3 arriba a la derecha, Casa 2 abajo a la izquierda y Casa 4 abajo a la derecha, conectadas por senderos.</desc>
-          <rect x="0" y="0" width="540" height="98" fill="#dce1d4"/>
-          <g fill="none" stroke="#8c9a7c" stroke-width="1" opacity=".65">
-            <circle cx="35" cy="35" r="22"/><circle cx="84" cy="76" r="28"/><circle cx="465" cy="32" r="28"/><circle cx="515" cy="80" r="22"/>
-          </g>
-          <text x="270" y="55" text-anchor="middle" font-family="var(--serif)" font-size="27" fill="var(--ink)" translate="no">Reserva Montoya</text>
-
-          <text x="270" y="148" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--ink-soft)" translate="no">CALLE MOURIEL</text>
-          <path d="M32 198H252 M286 198H508V628H32V198" fill="none" stroke="var(--ink-soft)" stroke-width="1"/>
-          <g fill="none" stroke="#c7bda9" stroke-width="12" stroke-linejoin="round">
-            <path d="M270 171V337 M270 381V604 M270 286H196 M292 359H365 M270 476H170 M270 556H357"/>
-            <circle cx="270" cy="359" r="22"/>
-          </g>
-          <g fill="#a8b395" opacity=".55">
-            <circle cx="68" cy="236" r="17"/><circle cx="437" cy="230" r="21"/><circle cx="218" cy="417" r="18"/><circle cx="470" cy="481" r="18"/><circle cx="205" cy="578" r="22"/><circle cx="318" cy="600" r="15"/>
-          </g>
-          <g class="plan-house">
-            <rect x="87" y="242" width="109" height="100"/><path d="M88 253H195" stroke="var(--terra)"/>
-            <rect x="365" y="260" width="78" height="171"/><rect x="443" y="310" width="22" height="59"/>
-            <rect x="68" y="466" width="22" height="62"/><rect x="90" y="414" width="80" height="174"/>
-            <rect x="357" y="520" width="107" height="90"/><path d="M358 599H463" stroke="var(--terra)"/>
-          </g>
-        </svg>
-          <div class="plan-label" style="left:26.296%;top:45.385%">
-            <h3 data-i18n="houses.house1">Casa 1</h3>
-            <p data-i18n="houses.planFloors2">2 plantas</p>
-          </div>
-          <div class="plan-label" style="left:74.815%;top:53.077%">
-            <h3 data-i18n="houses.house3">Casa 3</h3>
-            <p data-i18n="houses.planFloors1">1 planta</p>
-          </div>
-          <div class="plan-label" style="left:24.074%;top:77.077%">
-            <h3 data-i18n="houses.house2">Casa 2</h3>
-            <p data-i18n="houses.planFloors1">1 planta</p>
-          </div>
-          <div class="plan-label" style="left:75.926%;top:86.769%">
-            <h3 data-i18n="houses.house4">Casa 4</h3>
-            <p data-i18n="houses.planFloors2">2 plantas</p>
-          </div>
-        </div>
-        <div class="site-plan-mobile-details" data-i18n="houses.amenities">Lavadero · Recepción · Juegos a la sombra</div>
-        <figcaption data-i18n="houses.planNote">Distribución orientativa · Sin escala. Frente a Reserva Montoya.</figcaption>
-      </figure>
-    </div>
     <div class="home-layouts" id="distribuciones">
       <article class="home-layout">
         <p class="layout-homes" data-i18n="layouts.twoHomes">Casas 1 y 4</p>
@@ -2003,20 +1869,10 @@
         "layouts.toilet": "Toilette",
         "layouts.note": "Esquemas de distribución · Sin escala. Las casas de cada tipología pueden tener una disposición espejada.",
         'houses.sectionLabel': 'Las casas — 03',
-        "houses.storage": "Lavadero",
-        "houses.reception": "Recepción",
-        "houses.playArea": "Juegos",
-        "houses.widePlanDesc": "Reserva Montoya frente al predio, cruzando Calle Mouriel. Recepción en el acceso y juegos a la izquierda. A la derecha, Casa 1 y Casa 3 arriba; Casa 2 y Casa 4 abajo.",
 
-        'houses.amenities': 'Lavadero · Recepción · Juegos a la sombra',
-        'houses.planTitle': 'El conjunto, frente a Reserva Montoya',
-        'houses.planDesc': 'Reserva Montoya está al otro lado de Calle Mouriel. Casa 1 arriba a la izquierda, Casa 3 arriba a la derecha, Casa 2 abajo a la izquierda y Casa 4 abajo a la derecha, conectadas por senderos.',
-        'houses.planNote': 'Distribución orientativa · Sin escala. Frente a Reserva Montoya.',
 
         'houses.title': 'Cuatro casas.<br>Un mismo <em>bosque.</em>',
         'houses.intro': 'Cada casa aloja hasta cuatro personas. Vení con otras familias y compartan las vacaciones, cada una en su propia casa.',
-        'houses.planFloors1': '1 planta',
-        'houses.planFloors2': '2 plantas',
         'houses.house1': 'Casa 1',
         'houses.airbnb': 'Ver en Airbnb',
         'houses.note1': 'Dos dormitorios en suite en planta baja. Arriba, el living y la cocina se abren a una terraza entre pinos.',
@@ -2160,20 +2016,10 @@
         "layouts.toilet": "Toilet",
         "layouts.note": "Schematic layouts · Not to scale. Homes of the same type may have mirrored layouts.",
         'houses.sectionLabel': 'The houses — 03',
-        "houses.storage": "Laundry",
-        "houses.reception": "Reception",
-        "houses.playArea": "Play area",
-        "houses.widePlanDesc": "Reserva Montoya across Calle Mouriel. Reception at the entrance and play area to the left. On the right, Houses 1 and 3 above, Houses 2 and 4 below.",
 
-        'houses.amenities': 'Laundry · Reception · Shaded play area',
-        'houses.planTitle': 'The homes, across from Reserva Montoya',
-        'houses.planDesc': 'Reserva Montoya is across Calle Mouriel. House 1 at the upper left, House 3 at the upper right, House 2 at the lower left and House 4 at the lower right, connected by paths.',
-        'houses.planNote': 'Indicative layout · Not to scale. Facing Reserva Montoya.',
 
         'houses.title': 'Four houses.<br>One shared <em>forest.</em>',
         'houses.intro': 'Each house sleeps up to four. Spend your vacation together, with a house for each family.',
-        'houses.planFloors1': '1 story',
-        'houses.planFloors2': '2 stories',
         'houses.house1': 'House 1',
         'houses.airbnb': 'View on Airbnb',
         'houses.note1': 'Two en-suite bedrooms downstairs. Upstairs, the living room and kitchen open onto a terrace among the pines.',
@@ -2291,14 +2137,8 @@
         "gallery.photo12": "Chuveiro com luz natural",
         "gallery.notePhoto": "Fotografia",
         "houses.sectionLabel": "As casas — 03",
-        "houses.amenities": "Lavanderia · Recepção · Brinquedos ao ar livre",
-        "houses.planTitle": "O conjunto, em frente à Reserva Montoya",
-        "houses.planDesc": "A Reserva Montoya fica do outro lado da Calle Mouriel. Acima, a Casa 1 à esquerda e a Casa 3 à direita. Abaixo, a Casa 2 à esquerda e a Casa 4 à direita. Caminhos ligam as casas.",
-        "houses.planNote": "Planta ilustrativa · Sem escala. Em frente à Reserva Montoya.",
         "houses.title": "Quatro casas.<br>Um só <em>bosque</em>.",
         "houses.intro": "Cada casa recebe até quatro pessoas. Viaje com outras famílias e curta as férias em grupo, cada família na sua casa.",
-        "houses.planFloors1": "Térrea",
-        "houses.planFloors2": "2 andares",
         "houses.house1": "Casa 1",
         "houses.airbnb": "Ver no Airbnb",
         "houses.note1": "Duas suítes no térreo. No andar de cima, a sala e a cozinha se abrem para um terraço entre os pinheiros.",
@@ -2390,10 +2230,6 @@
         "layouts.kitchen": "Cozinha",
         "layouts.toilet": "Lavabo",
         "layouts.note": "Plantas ilustrativas · Sem escala. As casas do mesmo tipo podem ter plantas espelhadas.",
-        "houses.storage": "Lavanderia",
-        "houses.reception": "Recepção",
-        "houses.playArea": "Playground",
-        "houses.widePlanDesc": "Reserva Montoya em frente ao terreno, do outro lado da Calle Mouriel. Recepção na entrada e playground à esquerda. À direita, casas 1 e 3 acima e casas 2 e 4 abaixo.",
         "form.source": "Como você nos conheceu? (opcional)",
         "form.sourceEmpty": "Selecione uma opção",
         "form.sourceInstagram": "Instagram",
